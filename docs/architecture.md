@@ -21,6 +21,8 @@ This file records the main design decisions.
 The GUI is a second front end over the same services: it holds no analysis logic.
 External tools (such as `bagintel-mcp`) import only `bagintel.api`, the public and
 versioned surface described in [api.md](api.md). Everything else is internal.
+`bagintel-mcp`, the MCP server for coding agents, lives in `mcp/` as a separate package
+with its own `pyproject.toml`, tests and release tags (`mcp-vX.Y.Z`); see `mcp/README.md`.
 
 Only `readers/` and `schemas/` import `rosbags` or `mcap`. Analysis takes
 normalized `MessageRecord` / `DecodedRecord` objects with integer-nanosecond log

@@ -52,6 +52,16 @@ upload is permanent (a version number can never be reused on PyPI, even after de
    and `pip install bagintel` in a fresh environment.
 3. Tag the release in git: `git tag v0.1.0 && git push --tags`.
 
+## bagintel-mcp
+
+`mcp/` is a separate package, released after bagintel when needed:
+
+1. If bagintel's minor version changed, update `bagintel>=0.X,<0.Y` in
+   `mcp/pyproject.toml` and run its tests against the new bagintel.
+2. Set the version in `mcp/pyproject.toml` and `mcp/src/bagintel_mcp/__init__.py`,
+   date `mcp/CHANGELOG.md`, then build and upload from `mcp/` as above.
+3. Tag it `mcp-vX.Y.Z` (bagintel's own tags are `vX.Y.Z`).
+
 ## Later: publishing without a token
 
 PyPI "Trusted Publishing" lets a GitHub Actions workflow upload a release without a

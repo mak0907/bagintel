@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bagintel-mcp"
+version = "0.1.0.dev0"
+description = "MCP server for bagintel: lets coding agents inspect and analyze ROS 2 bags (MCAP and SQLite) without ROS"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The bagintel contributors" }]
+keywords = ["mcp", "model-context-protocol", "ros2", "rosbag", "rosbag2", "mcap", "robotics",
+            "ai-agents"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+requires-python = ">=3.12"
+dependencies = [
+    # Only bagintel.api is used: it is SemVer-covered, and 0.x minors may break it.
+    "bagintel>=0.2,<0.3",
+    # The official MCP Python SDK. v2 renamed FastMCP to MCPServer.
+    "mcp>=2.3,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/mak0907/bagintel/tree/main/mcp"
+Issues = "https://github.com/mak0907/bagintel/issues"
+Changelog = "https://github.com/mak0907/bagintel/blob/main/mcp/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2,<10", "ruff>=0.17,<0.18"]
+
+[project.scripts]
+bagintel-mcp = "bagintel_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bagintel_mcp = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
