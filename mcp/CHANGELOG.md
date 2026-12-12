@@ -5,6 +5,13 @@ release tags are `mcp-vX.Y.Z`.
 
 ## Unreleased
 
+### Phase 5: real-client testing
+
+- Checked with the MCP Inspector CLI and with headless Claude Code on seven realistic
+  requests: right tools and arguments every time, no tool description needed changing.
+- `scripts/agent_check.py`: repeatable real-agent check for releases (manual).
+- `scripts/make_many_topics_bag.py`: 60-topic test bag for size-budget checks.
+
 ### Phase 4: write tools, resources, prompt
 
 - `export_fields` (one topic to CSV/Parquet), `export_all_topics` (one file per

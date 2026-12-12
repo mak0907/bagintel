@@ -79,6 +79,16 @@ bagintel-mcp [--root DIR]... [--max-result-chars N]
   env: BAGINTEL_MCP_ROOTS (separated by ':'), BAGINTEL_MCP_MAX_RESULT_CHARS
 ```
 
+## Tested with
+
+- **MCP Inspector** (CLI): tools, prompts and resources list; tool calls and errors.
+- **Claude Code** (headless, only this server, `--root` set), seven scenarios from
+  `scripts/agent_check.py`: every one chose the right tools with the right arguments
+  in 2-4 turns, read the numbers correctly, followed `hint:` lines (`msg_defs`,
+  `--root`) and explained summarized results honestly. $0.03-0.19 per request.
+- Not yet tried: Cursor, Codex CLI, Gemini CLI, VS Code. They use the same stdio
+  protocol; reports welcome.
+
 ## Install
 
 Needs Python 3.12+ on Linux. Once released on PyPI, agents can run it with no install
@@ -136,7 +146,14 @@ python3 -m venv .venv
 ```
 
 Try it by hand with the MCP Inspector (needs Node.js):
-`npx @modelcontextprotocol/inspector .venv/bin/bagintel-mcp`
+`npx @modelcontextprotocol/inspector .venv/bin/bagintel-mcp` (a web UI), or
+`npx @modelcontextprotocol/inspector --cli .venv/bin/bagintel-mcp --method tools/list`.
+
+Check it with a real agent before a release (manual, costs about $0.70):
+`.venv/bin/python scripts/agent_check.py` runs headless Claude Code with only this
+server against seven realistic requests (diagnose, sync, export, custom types, report,
+a result over the size budget, a refused path) and checks the tools it chose. Read the
+answers it prints too.
 
 Rules for new tools:
 
