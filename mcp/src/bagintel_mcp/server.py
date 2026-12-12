@@ -16,6 +16,7 @@ import sys
 from mcp.server.mcpserver import MCPServer
 
 from bagintel_mcp import __version__, tools
+from bagintel_mcp.config import Config, parse
 
 INSTRUCTIONS = """\
 Tools for ROS 2 bags (rosbag2 SQLite .db3 and MCAP, split or zstd-compressed, Foxy to
@@ -30,12 +31,15 @@ try next (for example a ros_profile or custom message definitions).
 Typical flow: inspect_bag first (what is in it, what is wrong), then topic_rates for
 timing, analyze_quality for data content, check_sync for alignment between sensors,
 and list_fields / preview_messages to look inside one topic. The analysis tools read
-the whole bag: pass topics, start_s and end_s to narrow them on large bags.
+the whole bag: pass topics, start_s and end_s to narrow them on large bags. Large
+results are summarized automatically (see the detail argument and mcp_result). Long
+calls report progress and can be cancelled.
 """
 
 
-def build_server() -> MCPServer:
+def build_server(config: Config | None = None) -> MCPServer:
     """Create the server with every tool registered (also used by the tests)."""
+    config = config or Config()
     server = MCPServer(
         name="bagintel",
         title="ROS 2 Bag Intelligence",
@@ -44,16 +48,17 @@ def build_server() -> MCPServer:
         version=__version__,
         website_url="https://github.com/mak0907/bagintel",
     )
-    tools.register(server)
+    tools.register(server, config)
     return server
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Console entry point: serve over stdio until the client disconnects."""
+    config = parse(argv)
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     try:
-        build_server().run("stdio")
+        build_server(config).run("stdio")
     except KeyboardInterrupt:
         pass
 

@@ -5,7 +5,7 @@ The descriptions end up in each tool's input schema: they are written for a mode
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -42,3 +42,9 @@ MsgDefs = Annotated[str | None, Field(
 CheckDecode = Annotated[bool, Field(
     description="Also decode the first message of every topic to prove the definitions "
     "work (reads until each topic has been seen; slower on big bags).")]
+
+DetailLevel = Annotated[Literal["auto", "summary", "full"], Field(
+    description="auto (default) = the full result if it fits the server's size budget, "
+    "else a summary; summary = key numbers per topic, every issue kept; full = "
+    "everything (use with a few topics). A summarized result has an mcp_result object "
+    "saying what was left out (including omitted topics) and how to get it.")]

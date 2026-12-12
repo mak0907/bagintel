@@ -1,7 +1,9 @@
 """The bag tools. Each one calls ``bagintel.api`` and returns its JSON document.
 
-No analysis happens here: only argument conversion, and choosing which document to
-return. Tool docstrings are the descriptions the model reads.
+No analysis happens here: only argument conversion, path checks, and choosing how much
+of a document to return (``shrink``). Tool docstrings are the descriptions the model
+reads. Bag work runs through ``jobs.run_job``: in a worker thread, cancellable, with
+progress where bagintel reports it.
 """
 
 from __future__ import annotations
@@ -10,15 +12,18 @@ import dataclasses
 from typing import Annotated, Any, Literal
 
 from bagintel import api
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import Context, MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from bagintel_mcp import __version__
+from bagintel_mcp.config import Config
 from bagintel_mcp.errors import tool_errors
+from bagintel_mcp.jobs import run_job
 from bagintel_mcp.params import (
     BagPath,
     CheckDecode,
+    DetailLevel,
     EndS,
     MsgDefs,
     RosProfile,
@@ -26,6 +31,7 @@ from bagintel_mcp.params import (
     Topic,
     Topics,
 )
+from bagintel_mcp.shrink import fit
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False)
 
@@ -54,8 +60,21 @@ def compact(node: Any) -> Any:
     return {k.name: compact(k) for k in kids}
 
 
-def register(server: MCPServer) -> None:
-    """Add every tool to ``server``."""
+def _no_progress(fn: Any) -> Any:
+    """Adapt an api function without a ``progress`` parameter to ``run_job``."""
+    return lambda *a, progress=None, **kw: fn(*a, **kw)
+
+
+def register(server: MCPServer, config: Config) -> None:
+    """Add every read-only tool to ``server``."""
+
+    def bag_args(path: str, msg_defs: str | None) -> tuple[str, str | None]:
+        """Check the bag and definitions paths against the allowed roots."""
+        return (config.check_path(path, "bag"),
+                config.check_path(msg_defs, "msg_defs folder") if msg_defs else None)
+
+    def shrink(kind: str, doc: dict, detail: str) -> dict:
+        return fit(kind, doc, detail, config.max_result_chars)  # type: ignore[arg-type]
 
     @server.tool(title="List ROS 2 type profiles", annotations=READ_ONLY)
     @tool_errors
@@ -65,15 +84,19 @@ def register(server: MCPServer) -> None:
         A profile supplies message definitions for bags that do not embed them (common
         in older SQLite bags). The bag tools take a ros_profile argument; by default
         they use the bag's recorded distro, else the "default" profile listed here.
-        Also returns the bagintel and bagintel-mcp versions.
+        Also returns the bagintel and bagintel-mcp versions, and the folders this
+        server may read (empty = any).
         """
         doc = api.profiles_to_json(api.available_profiles(), api.DEFAULT_PROFILE)
-        return {**doc, "bagintel_version": api.__version__, "server_version": __version__}
+        return {**doc, "bagintel_version": api.__version__, "server_version": __version__,
+                "allowed_roots": [str(r) for r in config.roots],
+                "max_result_chars": config.max_result_chars}
 
     @server.tool(title="Inspect a bag", annotations=READ_ONLY)
     @tool_errors
-    def inspect_bag(path: BagPath, check_decode: CheckDecode = False,
-                    ros_profile: RosProfile = None, msg_defs: MsgDefs = None) -> dict[str, Any]:
+    async def inspect_bag(path: BagPath, ctx: Context, check_decode: CheckDecode = False,
+                          detail: DetailLevel = "auto", ros_profile: RosProfile = None,
+                          msg_defs: MsgDefs = None) -> dict[str, Any]:
         """Start here. Summarize a ROS 2 bag and report anything wrong with it.
 
         Returns the storage format (SQLite/MCAP), ROS distro, time range (log time, ns
@@ -82,18 +105,22 @@ def register(server: MCPServer) -> None:
         definitions, undecodable topics, metadata problems) with severity. Fast: reads
         metadata and indexes only, unless check_decode is true.
         """
-        summary = api.inspect_bag(path, ros_profile=ros_profile, msg_defs=msg_defs,
-                                  check_decode=check_decode)
-        return api.summary_to_json(summary)
+        path, msg_defs = bag_args(path, msg_defs)
+        summary = await run_job(ctx, _no_progress(api.inspect_bag), path,
+                                ros_profile=ros_profile, msg_defs=msg_defs,
+                                check_decode=check_decode)
+        return shrink("summary", api.summary_to_json(summary), detail)
 
     @server.tool(title="List topics", annotations=READ_ONLY)
     @tool_errors
-    def list_topics(
+    async def list_topics(
         path: BagPath,
+        ctx: Context,
         sort: Annotated[Literal["name", "count", "type"], Field(
             description="Order: by topic name, by message count (largest first), or by "
             "message type.")] = "name",
         check_decode: CheckDecode = False,
+        detail: DetailLevel = "auto",
         ros_profile: RosProfile = None,
         msg_defs: MsgDefs = None,
     ) -> dict[str, Any]:
@@ -101,22 +128,23 @@ def register(server: MCPServer) -> None:
         user definitions, built-in profile, or missing), type hash, offered QoS and,
         with check_decode, whether the first message decodes. Plus the bag's issues.
         For real publication rates use topic_rates.
-
-        Smaller than inspect_bag when only the topic table is needed.
         """
-        s = api.inspect_bag(path, ros_profile=ros_profile, msg_defs=msg_defs,
-                            check_decode=check_decode)
+        path, msg_defs = bag_args(path, msg_defs)
+        s = await run_job(ctx, _no_progress(api.inspect_bag), path, ros_profile=ros_profile,
+                          msg_defs=msg_defs, check_decode=check_decode)
         key = {
             "name": lambda t: t.name,
             "count": lambda t: (-(t.message_count or 0), t.name),
             "type": lambda t: (t.message_type, t.name),
         }[sort]
-        return api.topics_to_json(dataclasses.replace(s, topics=tuple(sorted(s.topics, key=key))))
+        doc = api.topics_to_json(dataclasses.replace(s, topics=tuple(sorted(s.topics, key=key))))
+        return shrink("topics", doc, detail)
 
     @server.tool(title="Publication rates and timestamp problems", annotations=READ_ONLY)
     @tool_errors
-    def topic_rates(
+    async def topic_rates(
         path: BagPath,
+        ctx: Context,
         topics: Topics = None,
         timestamp_source: Annotated[Literal["both", "log", "header"], Field(
             description="log = recorder receive time, header = header.stamp, both = each "
@@ -129,6 +157,7 @@ def register(server: MCPServer) -> None:
             gt=0, description="Absolute gap threshold in milliseconds, for all topics.")] = None,
         start_s: StartS = None,
         end_s: EndS = None,
+        detail: DetailLevel = "auto",
         ros_profile: RosProfile = None,
         msg_defs: MsgDefs = None,
     ) -> dict[str, Any]:
@@ -140,18 +169,20 @@ def register(server: MCPServer) -> None:
         backward jumps, plus issues. Reads every message once (header time needs
         decoding); narrow with topics or a window on big bags.
         """
-        report = api.analyze_rates(
-            path, topics=_topic_set(topics),
+        path, msg_defs = bag_args(path, msg_defs)
+        report = await run_job(
+            ctx, api.analyze_rates, path, topics=_topic_set(topics),
             log_time=timestamp_source != "header", header_time=timestamp_source != "log",
             gap_ms=gap_ms, gap_factor=gap_factor, start_s=start_s, end_s=end_s,
-            ros_profile=ros_profile, msg_defs=msg_defs)
-        return api.rates_to_json(report)
+            ros_profile=ros_profile, msg_defs=msg_defs, progress_message="rates:")
+        return shrink("rates", api.rates_to_json(report), detail)
 
     @server.tool(title="Data quality and sensor checks", annotations=READ_ONLY)
     @tool_errors
-    def analyze_quality(path: BagPath, topics: Topics = None, start_s: StartS = None,
-                        end_s: EndS = None, ros_profile: RosProfile = None,
-                        msg_defs: MsgDefs = None) -> dict[str, Any]:
+    async def analyze_quality(path: BagPath, ctx: Context, topics: Topics = None,
+                              start_s: StartS = None, end_s: EndS = None,
+                              detail: DetailLevel = "auto", ros_profile: RosProfile = None,
+                              msg_defs: MsgDefs = None) -> dict[str, Any]:
         """Decode every message and check data quality and sensor content.
 
         Per topic: decode counts (ok, missing schema, decode error), frame IDs, NaN/inf
@@ -161,14 +192,17 @@ def register(server: MCPServer) -> None:
         variants; the TF tree (frames, parents, conflicts). Plus issues. Slowest tool:
         it decodes everything, so narrow with topics or a window on big bags.
         """
-        report = api.analyze_bag(path, topics=_topic_set(topics), start_s=start_s,
-                                 end_s=end_s, ros_profile=ros_profile, msg_defs=msg_defs)
-        return api.analysis_to_json(report)
+        path, msg_defs = bag_args(path, msg_defs)
+        report = await run_job(ctx, api.analyze_bag, path, topics=_topic_set(topics),
+                               start_s=start_s, end_s=end_s, ros_profile=ros_profile,
+                               msg_defs=msg_defs, progress_message="analyze:")
+        return shrink("analysis", api.analysis_to_json(report), detail)
 
     @server.tool(title="Timestamp alignment between topics", annotations=READ_ONLY)
     @tool_errors
-    def check_sync(
+    async def check_sync(
         path: BagPath,
+        ctx: Context,
         reference: Annotated[str, Field(
             description="Reference topic every target is aligned to, e.g. /odom.")],
         targets: Annotated[list[str], Field(
@@ -187,6 +221,7 @@ def register(server: MCPServer) -> None:
             "usable header; the fallback is reported. Never mixed silently.")] = False,
         start_s: StartS = None,
         end_s: EndS = None,
+        detail: DetailLevel = "auto",
         ros_profile: RosProfile = None,
         msg_defs: MsgDefs = None,
     ) -> dict[str, Any]:
@@ -199,18 +234,21 @@ def register(server: MCPServer) -> None:
         missing headers) and issues. Use it to verify sensor synchronization before
         fusing or training on the data.
         """
-        report = api.analyze_sync(
-            path, reference=reference, targets=list(dict.fromkeys(targets)),
-            timestamp_source=timestamp_source, tolerance_ms=tolerance_ms,
-            one_to_one=one_to_one, allow_mixed=allow_mixed, start_s=start_s, end_s=end_s,
-            ros_profile=ros_profile, msg_defs=msg_defs)
-        return api.sync_to_json(report)
+        path, msg_defs = bag_args(path, msg_defs)
+        report = await run_job(
+            ctx, api.analyze_sync, path, reference=reference,
+            targets=list(dict.fromkeys(targets)), timestamp_source=timestamp_source,
+            tolerance_ms=tolerance_ms, one_to_one=one_to_one, allow_mixed=allow_mixed,
+            start_s=start_s, end_s=end_s, ros_profile=ros_profile, msg_defs=msg_defs,
+            progress_message="sync:")
+        return shrink("sync", api.sync_to_json(report), detail)
 
     @server.tool(title="Preview messages", annotations=READ_ONLY)
     @tool_errors
-    def preview_messages(
+    async def preview_messages(
         path: BagPath,
         topic: Topic,
+        ctx: Context,
         limit: Annotated[int, Field(
             ge=1, le=MAX_PREVIEW, description="How many messages, from the window start "
             f"(at most {MAX_PREVIEW}).")] = 3,
@@ -226,8 +264,10 @@ def register(server: MCPServer) -> None:
         quoted, arrays longer than 32 items shortened with their length, large byte
         arrays (images, point clouds) as "<N bytes>". Use list_fields for field types.
         """
-        preview = api.preview_messages(path, topic, limit=limit, start_s=start_s,
-                                       ros_profile=ros_profile, msg_defs=msg_defs)
+        path, msg_defs = bag_args(path, msg_defs)
+        preview = await run_job(ctx, _no_progress(api.preview_messages), path, topic,
+                                limit=limit, start_s=start_s, ros_profile=ros_profile,
+                                msg_defs=msg_defs)
         return {
             "topic": preview.topic,
             "message_type": preview.message_type,
@@ -241,14 +281,16 @@ def register(server: MCPServer) -> None:
 
     @server.tool(title="List message fields", annotations=READ_ONLY)
     @tool_errors
-    def list_fields(path: BagPath, topic: Topic, ros_profile: RosProfile = None,
-                    msg_defs: MsgDefs = None) -> dict[str, Any]:
+    async def list_fields(path: BagPath, topic: Topic, ctx: Context,
+                          ros_profile: RosProfile = None,
+                          msg_defs: MsgDefs = None) -> dict[str, Any]:
         """List every field path of a topic's message type, e.g. pose.pose.position.x.
 
         Each field has its path, column kind, ROS type, and whether it is numeric (can
         be plotted or summarized) or an array (address one element as path[i]). Use
         the paths when asking for exports or plots.
         """
-        msg_type, fields = api.list_fields(path, topic, ros_profile=ros_profile,
-                                           msg_defs=msg_defs)
+        path, msg_defs = bag_args(path, msg_defs)
+        msg_type, fields = await run_job(ctx, _no_progress(api.list_fields), path, topic,
+                                         ros_profile=ros_profile, msg_defs=msg_defs)
         return {"topic": topic, "message_type": msg_type, "fields": api.to_jsonable(fields)}

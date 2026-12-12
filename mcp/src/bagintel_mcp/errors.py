@@ -13,6 +13,7 @@ exception with a bare "Error executing tool <name>". So every tool goes through
 from __future__ import annotations
 
 import functools
+import inspect
 import logging
 import re
 from collections.abc import Callable
@@ -64,11 +65,23 @@ def to_tool_error(exc: BaseException, tool: str) -> ToolError:
 
 
 def tool_errors[F: Callable[..., Any]](fn: F) -> F:
-    """Decorator for a (sync) tool function: map exceptions with :func:`to_tool_error`.
+    """Decorator for a tool function (sync or async): map exceptions with
+    :func:`to_tool_error`.
 
     ``functools.wraps`` keeps the name, docstring and annotations, so the SDK builds
     the same input schema as for the undecorated function.
     """
+    if inspect.iscoroutinefunction(fn):
+        @functools.wraps(fn)
+        async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
+            try:
+                return await fn(*args, **kwargs)
+            except ToolError:
+                raise
+            except Exception as exc:
+                raise to_tool_error(exc, fn.__name__) from exc
+
+        return async_wrapper  # type: ignore[return-value]
 
     @functools.wraps(fn)
     def wrapper(*args: Any, **kwargs: Any) -> Any:

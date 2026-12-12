@@ -5,6 +5,18 @@ release tags are `mcp-vX.Y.Z`.
 
 ## Unreleased
 
+### Phase 3: safety and output size
+
+- Size budget (`--max-result-chars`, default 40,000): larger results are summarized
+  (key numbers per topic, every issue kept); if still too large, healthy topics are
+  left out first. Reduced results carry `mcp_result` naming every omitted topic.
+  `detail` argument (`auto`, `summary`, `full`) on the per-topic tools.
+- Allowed folders (`--root`, `BAGINTEL_MCP_ROOTS`): bag and definition paths outside
+  them are refused with `[path_not_allowed]`; symlinks are resolved first.
+- Bag work runs in a worker thread: long tools report MCP progress, and cancelling a
+  call sets bagintel's cancel token so the scan stops.
+- `list_profiles` also reports the allowed folders and the size budget.
+
 ### Phase 2: read-only bag tools
 
 - `inspect_bag`, `list_topics`, `topic_rates`, `analyze_quality`, `check_sync`,

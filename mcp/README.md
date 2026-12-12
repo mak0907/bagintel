@@ -4,9 +4,8 @@ An [MCP](https://modelcontextprotocol.io) server that lets coding agents (Claude
 Cursor, Codex, Gemini CLI, VS Code and others) inspect and analyze **ROS 2 bags** with
 [bagintel](https://github.com/mak0907/bagintel), **without installing ROS**.
 
-> **Status: pre-alpha.** All read-only bag tools work. Not yet on PyPI (it needs
-> bagintel 0.2.0); output-size limits, progress reporting and export/report tools
-> come next.
+> **Status: pre-alpha.** All read-only bag tools work, with size limits, allowed
+> folders, progress and cancel. Not yet on PyPI (it needs bagintel 0.2.0).
 
 - **Read-only:** bags are never modified. Every tool is marked `readOnlyHint`.
 - **Local:** runs as a subprocess of your agent over stdio. Bag paths are paths on your
@@ -39,6 +38,28 @@ Speed, measured on a 531 MB, 2-minute MCAP bag (lidar, camera, IMU, odometry, TF
 `inspect_bag` 0.1 s, `topic_rates` 0.6 s, `check_sync` 0.5 s, `analyze_quality` 2.4 s.
 Results are 3-11k characters. On large bags with many topics, pass `topics` to keep
 results small.
+
+## Large bags, safety and long calls
+
+- **Size budget.** Results over the budget (default 40,000 characters, about 10k
+  tokens) are summarized: key numbers per topic, every issue kept. If that is still too
+  big, whole topics are left out, healthy ones first, so topics with errors and warnings
+  stay. A reduced result has an `mcp_result` object that names every omitted topic and
+  says how to get the rest. Each per-topic tool takes `detail`: `auto` (default),
+  `summary` or `full`. Measured on a 60-topic bag, `topic_rates` goes from 93k to 31k
+  characters with no topic left out.
+- **Allowed folders.** Start the server with `--root DIR` (repeatable) or
+  `BAGINTEL_MCP_ROOTS=DIR1:DIR2` to allow only bags, definitions and outputs inside
+  those folders; symlinks are resolved first. Without it, any path the user can read
+  is allowed.
+- **Progress and cancel.** Long calls (`topic_rates`, `analyze_quality`, `check_sync`)
+  send MCP progress notifications. Cancelling a call stops the bag scan; it does not
+  keep running in the background.
+
+```text
+bagintel-mcp [--root DIR]... [--max-result-chars N]
+  env: BAGINTEL_MCP_ROOTS (separated by ':'), BAGINTEL_MCP_MAX_RESULT_CHARS
+```
 
 ## Install
 
