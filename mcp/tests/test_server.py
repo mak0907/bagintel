@@ -6,6 +6,7 @@ import asyncio
 from typing import Any
 
 from bagintel import api
+from conftest import error_text
 from mcp import Client
 
 from bagintel_mcp import __version__
@@ -35,7 +36,9 @@ def test_server_identifies_itself() -> None:
 
 def test_every_tool_is_read_only_and_documented() -> None:
     tools = _run(_tools(build_server()))
-    assert [t.name for t in tools] == ["list_profiles"]
+    assert [t.name for t in tools] == [
+        "list_profiles", "inspect_bag", "list_topics", "topic_rates", "analyze_quality",
+        "check_sync", "preview_messages", "list_fields"]
     for t in tools:
         assert t.annotations.read_only_hint is True, t.name
         assert t.annotations.open_world_hint is False, t.name
@@ -51,15 +54,6 @@ def test_list_profiles() -> None:
     assert doc["profiles"] == list(api.available_profiles())
     assert doc["default"] == api.DEFAULT_PROFILE in doc["profiles"]
     assert (doc["bagintel_version"], doc["server_version"]) == (api.__version__, __version__)
-
-
-def _error_text(result: Any) -> str:
-    """The tool's own message; the SDK prefixes "Error executing tool <name>: "."""
-    assert result.is_error
-    text = result.content[0].text
-    prefix, sep, own = text.partition(": ")
-    assert prefix.startswith("Error executing tool") and sep, text
-    return own
 
 
 def _server_with_failing_tools() -> Any:
@@ -88,17 +82,17 @@ def _server_with_failing_tools() -> Any:
 
 def test_expected_error_reaches_the_model_with_code_and_hint() -> None:
     r = _run(_call(_server_with_failing_tools(), "bad_bag", {"path": "x.mcap"}))
-    assert _error_text(r) == "[bag_unreadable] x.mcap is truncated\nhint: re-record or repair it"
+    assert error_text(r) == "[bag_unreadable] x.mcap is truncated\nhint: re-record or repair it"
 
 
 def test_error_without_hint() -> None:
     r = _run(_call(_server_with_failing_tools(), "no_hint"))
-    assert _error_text(r) == "[invalid_input] unknown topic /nope"
+    assert error_text(r) == "[invalid_input] unknown topic /nope"
 
 
 def test_unexpected_error_is_reported_without_traceback() -> None:
     r = _run(_call(_server_with_failing_tools(), "crash"))
-    text = _error_text(r)
+    text = error_text(r)
     assert text.startswith("[internal_error] ZeroDivisionError: division by zero")
     assert "bug in bagintel" in text and "Traceback" not in text
 
@@ -108,3 +102,13 @@ def test_decorator_keeps_the_input_schema() -> None:
     schema = tools["bad_bag"].input_schema
     assert schema["required"] == ["path"]
     assert schema["properties"]["path"]["type"] == "string"
+
+
+def test_cli_terms_become_tool_terms() -> None:
+    from bagintel_mcp.errors import to_tool_terms
+
+    assert to_tool_terms("run 'bagintel topics --check-decode', then --msg-defs DIR") == \
+        "run 'list_topics check_decode=true', then msg_defs DIR"
+    assert to_tool_terms("use --start/--end") == "use start_s/end_s"
+    # options without a tool equivalent, and look-alikes, stay as they are
+    assert to_tool_terms("--overwrite, --start-time, x--end") == "--overwrite, --start-time, x--end"

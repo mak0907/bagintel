@@ -141,3 +141,19 @@ def test_missing_in_first_message_uses_declared_type() -> None:
     assert [extract(m, c) for c in cols] == [None, None, None]
     with pytest.raises(FieldPathError, match="out of range"):
         plan_columns(m, ["items[0].value"], "csv")  # no declared type: cannot know
+
+
+def test_message_constants_are_not_fields() -> None:
+    """rosbags declares constants (and __msgtype__) as string ClassVar annotations, which
+    dataclasses.fields() reports as fields: they must not become columns or preview rows."""
+    from rosbags.typesys import Stores, get_typestore
+
+    from bagintel.analysis.fields import field_names
+    from bagintel.services.explore import to_tree
+
+    T = get_typestore(Stores.ROS2_JAZZY).types
+    status = T["sensor_msgs/msg/NavSatStatus"](status=0, service=1)
+    assert field_names(status) == ("status", "service")
+    point = T["sensor_msgs/msg/PointField"](name="x", offset=0, datatype=7, count=1)
+    assert [n.name for n in to_tree("p", point).children] == ["name", "offset", "datatype",
+                                                               "count"]

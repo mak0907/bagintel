@@ -4,21 +4,41 @@ An [MCP](https://modelcontextprotocol.io) server that lets coding agents (Claude
 Cursor, Codex, Gemini CLI, VS Code and others) inspect and analyze **ROS 2 bags** with
 [bagintel](https://github.com/mak0907/bagintel), **without installing ROS**.
 
-> **Status: pre-alpha (Phase 1 skeleton).** The server runs and has one tool,
-> `list_profiles`. The bag tools (inspect, topics, rates, analyze, sync, preview,
-> fields) come next.
+> **Status: pre-alpha.** All read-only bag tools work. Not yet on PyPI (it needs
+> bagintel 0.2.0); output-size limits, progress reporting and export/report tools
+> come next.
 
 - **Read-only:** bags are never modified. Every tool is marked `readOnlyHint`.
 - **Local:** runs as a subprocess of your agent over stdio. Bag paths are paths on your
   machine.
 - **Honest errors:** a failed call returns `[code] message` plus a `hint:` line the
-  agent can act on, e.g. `[schema_definition] ...` / `hint: pass ros_profile="foxy"`.
+  agent can act on, e.g. `[invalid_input] Topic(s) not in bag: /missing.` /
+  `hint: Available topics: /imu, /odom`.
 
 ## Tools
 
+All tools are read-only. Typical flow: `inspect_bag` first, then the others.
+
 | Tool | What it does |
 |---|---|
+| `inspect_bag` | **Start here.** Format, distro, time range, counts, sizes, every topic, and the issues found |
+| `list_topics` | Topic table (type, count, schema source, QoS, optional decode check), sortable |
+| `topic_rates` | Real publication rates, jitter, gaps, duplicate and backward timestamps, on log and/or header time |
+| `analyze_quality` | Decodes everything: decode status, frame IDs, NaN/inf, odometry, IMU, LaserScan, JointState, image/point-cloud, TF tree |
+| `check_sync` | Timestamp alignment of target topics against a reference topic (matches, offsets, histogram) |
+| `preview_messages` | The first messages of one topic as compact nested JSON (up to 20) |
+| `list_fields` | Every field path of a topic's type, with ROS type, numeric and array flags |
 | `list_profiles` | Built-in ROS 2 type profiles, the default, and the bagintel / server versions |
+
+The bag tools take `ros_profile` and `msg_defs` for bags without embedded definitions,
+and the analysis tools take `topics`, `start_s` and `end_s` to narrow the work.
+The inspect, topics, rates, analysis and sync results are bagintel's own JSON
+documents (`schema_version` 1), the same as `bagintel <command> --json` prints.
+
+Speed, measured on a 531 MB, 2-minute MCAP bag (lidar, camera, IMU, odometry, TF):
+`inspect_bag` 0.1 s, `topic_rates` 0.6 s, `check_sync` 0.5 s, `analyze_quality` 2.4 s.
+Results are 3-11k characters. On large bags with many topics, pass `topics` to keep
+results small.
 
 ## Install
 

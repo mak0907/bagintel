@@ -12,6 +12,7 @@ from typing import Any
 
 import numpy as np
 
+from bagintel.analysis.fields import field_names
 from bagintel.analysis.series import BoundedSeries
 from bagintel.core.errors import InvalidInputError
 from bagintel.core.models import DecodeStatus, HeaderStatus, ProgressFn
@@ -58,6 +59,12 @@ class TopicPreview:
     bag_start_ns: int | None
 
 
+def _unknown_topic(topic: str, summary: Any) -> InvalidInputError:
+    """Unknown topic, with the same "Available topics" hint the reader gives."""
+    return InvalidInputError(f"Topic {topic} is not in the bag.",
+                             hint=f"Available topics: {', '.join(t.name for t in summary.topics)}")
+
+
 def _ros_type(obj: Any) -> str:
     return getattr(type(obj), "__msgtype__", type(obj).__name__)
 
@@ -72,9 +79,9 @@ def to_tree(name: str, value: Any, max_items: int = MAX_LIST_ITEMS,
     types = types or {}
     declared = types.get(path)
     if dataclasses.is_dataclass(value) and not isinstance(value, type):
-        kids = tuple(to_tree(f.name, getattr(value, f.name), max_items, types,
-                             f"{path}.{f.name}" if path else f.name)
-                     for f in dataclasses.fields(value) if not f.name.startswith("__"))
+        kids = tuple(to_tree(n, getattr(value, n), max_items, types,
+                             f"{path}.{n}" if path else n)
+                     for n in field_names(value))
         return Node(name, "", _ros_type(value), kids)
     if isinstance(value, np.ndarray):
         n = value.size
@@ -126,7 +133,7 @@ def preview_messages(
         summary = reader.inspect()
         info = summary.topic(topic)
         if info is None:
-            raise InvalidInputError(f"Topic {topic} is not in the bag.")
+            raise _unknown_topic(topic, summary)
         start = summary.start_time_ns
         w_start = None if start_s is None or start is None else start + to_ns(start_s, "start")
         out = []
@@ -170,9 +177,10 @@ def list_fields(
         InvalidInputError: Unknown topic, or no message of the topic can be decoded.
     """
     with open_bag(path, ros_profile=ros_profile, msg_defs=msg_defs) as reader:
-        info = reader.inspect().topic(topic)
+        summary = reader.inspect()
+        info = summary.topic(topic)
         if info is None:
-            raise InvalidInputError(f"Topic {topic} is not in the bag.")
+            raise _unknown_topic(topic, summary)
         for rec in reader.iter_records(topics={topic}):
             d = reader.decode(rec)
             if d.decoded is None:
@@ -229,7 +237,7 @@ def extract_series(
         summary = reader.inspect()
         info = summary.topic(topic)
         if info is None:
-            raise InvalidInputError(f"Topic {topic} is not in the bag.")
+            raise _unknown_topic(topic, summary)
         start = summary.start_time_ns
         w_start = None if start_s is None or start is None else start + to_ns(start_s, "start")
         w_end = None if end_s is None or start is None else start + to_ns(end_s, "end")

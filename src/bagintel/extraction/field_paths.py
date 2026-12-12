@@ -16,6 +16,7 @@ from typing import Any
 
 import numpy as np
 
+from bagintel.analysis.fields import field_names
 from bagintel.core.errors import InvalidInputError
 
 _SEGMENT = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)((?:\[-?\d+\])*)$")
@@ -87,10 +88,8 @@ def parse_path(path: str) -> tuple[Step, ...]:
 
 
 def _fields(obj: Any) -> tuple[str, ...]:
-    """Message field names (rosbags adds a ``__msgtype__`` field, which is not one)."""
-    if not dataclasses.is_dataclass(obj):
-        return ()
-    return tuple(f.name for f in dataclasses.fields(obj) if not f.name.startswith("__"))
+    """Message data field names (without ``__msgtype__`` and constants)."""
+    return field_names(obj)
 
 
 def resolve(msg: Any, steps: tuple[Step, ...], path: str = "") -> Any:

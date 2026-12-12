@@ -9,7 +9,7 @@ from __future__ import annotations
 import dataclasses
 import math
 from collections import Counter
-from typing import Any
+from typing import Any, ClassVar, get_origin
 
 import numpy as np
 
@@ -28,13 +28,27 @@ NONFINITE_ALLOWED: dict[str, frozenset[str]] = {
 _FIELD_CACHE: dict[type, tuple[str, ...]] = {}
 
 
+def _is_data_field(f: dataclasses.Field) -> bool:
+    """False for what rosbags adds besides the data: ``__msgtype__`` and the message's
+    constants (``STATUS_FIX``, ``INT8``...). rosbags declares both as ``ClassVar`` with
+    string annotations, which ``dataclasses.fields()`` does not recognise, so they
+    would otherwise look like fields."""
+    if f.name.startswith("__"):
+        return False
+    t = f.type
+    if isinstance(t, str):
+        return not t.removeprefix("typing.").startswith("ClassVar")
+    return get_origin(t) is not ClassVar and t is not ClassVar
+
+
 def field_names(obj: Any) -> tuple[str, ...]:
-    """Dataclass field names of a decoded message (cached per class)."""
+    """Data field names of a decoded message, in declaration order (cached per class)."""
+    if not dataclasses.is_dataclass(obj) or isinstance(obj, type):
+        return ()
     cls = type(obj)
     names = _FIELD_CACHE.get(cls)
     if names is None:
-        names = tuple(f.name for f in dataclasses.fields(obj)) if dataclasses.is_dataclass(obj) \
-            else ()
+        names = tuple(f.name for f in dataclasses.fields(obj) if _is_data_field(f))
         _FIELD_CACHE[cls] = names
     return names
 

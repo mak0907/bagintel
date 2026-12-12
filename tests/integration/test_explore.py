@@ -177,3 +177,12 @@ def test_find_bags(fx: Path, tmp_path: Path) -> None:
     (tmp_path / ".hidden" / "x.mcap").write_bytes(b"")
     (tmp_path / "notes.txt").write_text("x")
     assert find_bags(tmp_path) == []
+
+
+def test_unknown_topic_hint_lists_available_topics(fx: Path) -> None:
+    for call in (lambda: preview_messages(fx / "jazzy_mcap", "/nope"),
+                 lambda: list_fields(fx / "jazzy_mcap", "/nope"),
+                 lambda: extract_series(fx / "jazzy_mcap", "/nope", ["x"])):
+        with pytest.raises(InvalidInputError, match="/nope is not in the bag") as e:
+            call()
+        assert e.value.hint == "Available topics: /imu, /odom"

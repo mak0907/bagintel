@@ -17,6 +17,15 @@ All notable changes to bagintel. Versions follow [Semantic Versioning](https://s
   `profiles_to_json`) instead of the CLI. Output is unchanged.
 - `JSON_SCHEMA_VERSION` is defined once (`reporting/json_output.py`); still 1.
 
+### Fixed
+
+- Message constants (e.g. `NavSatStatus.STATUS_FIX`, `PointField.INT8`) were treated as
+  fields: they appeared in message previews, in `list_fields` and as export columns.
+  rosbags declares them as `ClassVar` with string annotations, which `dataclasses`
+  reports as fields.
+- `preview_messages`, `list_fields` and `extract_series` now give the "Available
+  topics" hint for an unknown topic, like the other commands.
+
 ### Tests
 
 - Contract tests for the public API and the JSON document shapes, against golden files
