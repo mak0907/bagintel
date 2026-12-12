@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
@@ -14,12 +13,11 @@ from bagintel.analysis.timestamps import GapRule
 from bagintel.analysis.topic_stats import RatesAnalyzer, RatesConfig, TopicRates
 from bagintel.core.errors import InvalidInputError
 from bagintel.core.logging import get_logger
-from bagintel.core.models import Issue
+from bagintel.core.models import Issue, ProgressFn
 from bagintel.inventory.scanner import open_bag
 
 log = get_logger("rates")
 
-ProgressFn = Callable[[int, int | None], None]  # (messages done, total or None)
 
 
 @dataclass(frozen=True)

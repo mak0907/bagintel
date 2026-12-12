@@ -21,6 +21,7 @@ from bagintel.core.errors import BagIntelError
 class OperationCancelled(BagIntelError):
     """The user cancelled the operation. Outputs are cleaned up like on any other error."""
 
+    code = "cancelled"
     exit_code = 130
 
 

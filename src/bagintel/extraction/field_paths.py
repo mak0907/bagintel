@@ -34,6 +34,8 @@ _REFINE = {
 class FieldPathError(InvalidInputError):
     """A field path is malformed or does not exist in the message type."""
 
+    code = "field_path"
+
 
 @dataclass(frozen=True)
 class Step:

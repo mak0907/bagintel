@@ -1,0 +1,24 @@
+{
+  "bag": "string",
+  "issues": [],
+  "schema_version": "number",
+  "tool_version": "string",
+  "topics": [
+    {
+      "connection_count": "number",
+      "decode_check": {
+        "error": "null",
+        "log_time_ns": "number",
+        "status": "string"
+      },
+      "definition_format": "string",
+      "message_count": "number",
+      "message_type": "string",
+      "name": "string",
+      "offered_qos_profiles": [],
+      "schema_source": "string",
+      "serialization_format": "string",
+      "type_hash": "string"
+    }
+  ]
+}

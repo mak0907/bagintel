@@ -6,7 +6,6 @@ Used by the GUI, but independent of it (no Qt imports), so it is tested like any
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -15,7 +14,7 @@ import numpy as np
 
 from bagintel.analysis.series import BoundedSeries
 from bagintel.core.errors import InvalidInputError
-from bagintel.core.models import DecodeStatus, HeaderStatus
+from bagintel.core.models import DecodeStatus, HeaderStatus, ProgressFn
 from bagintel.extraction.field_paths import (
     LIST_KINDS,
     Column,
@@ -26,7 +25,6 @@ from bagintel.extraction.field_paths import (
 from bagintel.inventory.scanner import open_bag
 from bagintel.services.rates import to_ns
 
-ProgressFn = Callable[[int, int | None], None]
 NUMERIC_KINDS = ("int", "uint64", "float", "float32", "bool")
 MAX_LIST_ITEMS = 32  # longer arrays are shortened in previews
 

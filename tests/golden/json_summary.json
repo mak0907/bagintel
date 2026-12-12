@@ -1,0 +1,53 @@
+{
+  "bag": {
+    "compression_format": "null",
+    "compression_mode": "null",
+    "display_name": "string",
+    "duration_ns": "number",
+    "end_time_iso": "string",
+    "end_time_ns": "number",
+    "files": [
+      {
+        "message_count": "number",
+        "path": "string",
+        "size_bytes": "number"
+      }
+    ],
+    "input_kind": "string",
+    "input_path": "string",
+    "issues": [],
+    "message_count": "number",
+    "metadata_version": "number",
+    "ros_distro": "string",
+    "start_time_iso": "string",
+    "start_time_ns": "number",
+    "storage_format": "string",
+    "time_basis": "string",
+    "topics": [
+      {
+        "connection_count": "number",
+        "decode_check": {
+          "error": "null",
+          "log_time_ns": "number",
+          "status": "string"
+        },
+        "definition_format": "string",
+        "message_count": "number",
+        "message_type": "string",
+        "name": "string",
+        "offered_qos_profiles": [],
+        "schema_source": "string",
+        "serialization_format": "string",
+        "type_hash": "string"
+      }
+    ],
+    "total_size_bytes": "number",
+    "type_profile": {
+      "name": "string",
+      "source": "string"
+    },
+    "user_definition_types": []
+  },
+  "schema_version": "number",
+  "tool_version": "string"
+}

@@ -2,6 +2,28 @@
 
 All notable changes to bagintel. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Python API
+
+- New public module `bagintel.api`: the operations, writers, JSON builders, result
+  types, progress and cancellation helpers and errors that external tools may use.
+  It is covered by Semantic Versioning; every other module is internal. See
+  `docs/api.md`.
+- Errors carry a stable machine-readable `code` (`invalid_input`, `unsupported_format`,
+  `schema_definition`, `field_path`, `bag_unreadable`, `cancelled`).
+- The JSON documents of `inspect`, `topics`, `export` and `profiles` are now built in
+  the library (`summary_to_json`, `topics_to_json`, `export_to_json`,
+  `profiles_to_json`) instead of the CLI. Output is unchanged.
+- `JSON_SCHEMA_VERSION` is defined once (`reporting/json_output.py`); still 1.
+
+### Tests
+
+- Contract tests for the public API and the JSON document shapes, against golden files
+  in `tests/golden/`.
+- Library code may not write to stdout, and `import bagintel.api` may not load the CLI,
+  GUI or optional packages.
+
 ## 0.1.0 (2026-12-12)
 
 First release.

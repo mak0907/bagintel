@@ -1,0 +1,320 @@
+{
+  "analysis": {
+    "bag_start_ns": "number",
+    "config": {
+      "end_s": "null",
+      "max_plot_points": "number",
+      "start_s": "null",
+      "time_basis_for_series": "string",
+      "topics": "null",
+      "type_profile": "string"
+    },
+    "display_name": "string",
+    "elapsed_s": "number",
+    "generated_at": "string",
+    "input_path": "string",
+    "issues": [],
+    "messages_scanned": "number",
+    "quality": [
+      {
+        "decode_counts": {
+          "<key>": "number"
+        },
+        "empty_frame_id_messages": "number",
+        "first_decode_error": "null",
+        "first_decode_error_log_ns": "null",
+        "frame_ids": {
+          "<key>": "number"
+        },
+        "has_header": "bool",
+        "message_type": "string",
+        "messages": "number",
+        "nonfinite_messages": "number",
+        "nonfinite_values": {},
+        "other_frame_id_messages": "number",
+        "topic": "string"
+      }
+    ],
+    "sensors": [
+      {
+        "angular_velocity": {
+          "x": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          },
+          "y": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          },
+          "z": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          }
+        },
+        "angular_z": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "bbox_xy_m": {
+          "x_max": "number",
+          "x_min": "number",
+          "y_max": "number",
+          "y_min": "number"
+        },
+        "child_frame_ids": {
+          "<key>": "number"
+        },
+        "displacement_odom_frame": {
+          "dx_m": "number",
+          "dy_m": "number",
+          "dz_m": "number"
+        },
+        "displacement_start_frame": {
+          "dyaw_rad": "number",
+          "forward_m": "number",
+          "left_m": "number"
+        },
+        "end_pose": {
+          "x": "number",
+          "y": "number",
+          "yaw_rad": "number",
+          "z": "number"
+        },
+        "frame_ids": {
+          "<key>": "number"
+        },
+        "kind": "string",
+        "linear_acceleration": {
+          "x": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          },
+          "y": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          },
+          "z": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          }
+        },
+        "linear_acceleration_norm": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "linear_speed_xy": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "linear_x": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "max_quaternion_norm_error": "number",
+        "messages": "number",
+        "net_yaw_change_rad": "number",
+        "non_unit_quaternions": "number",
+        "orientation_provided_messages": "number",
+        "path_length_xy_m": "number",
+        "start_pose": {
+          "x": "number",
+          "y": "number",
+          "yaw_rad": "number",
+          "z": "number"
+        },
+        "topic": "string",
+        "total_abs_rotation_rad": "number",
+        "z": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        }
+      }
+    ],
+    "tf": "null",
+    "tool_version": "string"
+  },
+  "config": {
+    "end_s": "null",
+    "gap_factor": "number",
+    "gap_ms": "null",
+    "msg_defs": "null",
+    "ros_profile": "null",
+    "start_s": "null",
+    "sync_reference": "null",
+    "sync_topics": "null"
+  },
+  "elapsed_s": "number",
+  "generated_at": "string",
+  "issues": [],
+  "kind": "string",
+  "plots": {},
+  "rates": {
+    "bag_start_ns": "number",
+    "config": {
+      "end_s": "null",
+      "exact_quantile_limit": "number",
+      "gap_factor": "number",
+      "gap_threshold_ms": "null",
+      "header_time": "bool",
+      "log_time": "bool",
+      "start_s": "null",
+      "topics": "null",
+      "type_profile": "string"
+    },
+    "display_name": "string",
+    "elapsed_s": "number",
+    "generated_at": "string",
+    "input_path": "string",
+    "issues": [],
+    "messages_scanned": "number",
+    "tool_version": "string",
+    "topics": [
+      {
+        "header_error_example": "null",
+        "header_status_counts": {
+          "<key>": "number"
+        },
+        "header_time": {
+          "average_rate_over_span_hz": "number",
+          "backward_count": "number",
+          "count": "number",
+          "duplicate_count": "number",
+          "first_ns": "number",
+          "gap_count": "number",
+          "gap_threshold_basis": "string",
+          "gap_threshold_ns": "number",
+          "largest_backward_ns": "null",
+          "largest_gaps": [],
+          "last_ns": "number",
+          "max_ns": "number",
+          "max_period_ns": "number",
+          "mean_period_ns": "number",
+          "mean_rate_hz": "number",
+          "median_period_ns": "number",
+          "median_rate_hz": "number",
+          "min_ns": "number",
+          "min_period_ns": "number",
+          "order": "string",
+          "p95_period_ns": "number",
+          "p99_period_ns": "number",
+          "period_count": "number",
+          "quantile_method": "string",
+          "source": "string",
+          "span_ns": "number",
+          "std_period_ns": "number"
+        },
+        "log_time": {
+          "average_rate_over_span_hz": "number",
+          "backward_count": "number",
+          "count": "number",
+          "duplicate_count": "number",
+          "first_ns": "number",
+          "gap_count": "number",
+          "gap_threshold_basis": "string",
+          "gap_threshold_ns": "number",
+          "largest_backward_ns": "null",
+          "largest_gaps": [],
+          "last_ns": "number",
+          "max_ns": "number",
+          "max_period_ns": "number",
+          "mean_period_ns": "number",
+          "mean_rate_hz": "number",
+          "median_period_ns": "number",
+          "median_rate_hz": "number",
+          "min_ns": "number",
+          "min_period_ns": "number",
+          "order": "string",
+          "p95_period_ns": "number",
+          "p99_period_ns": "number",
+          "period_count": "number",
+          "quantile_method": "string",
+          "source": "string",
+          "span_ns": "number",
+          "std_period_ns": "number"
+        },
+        "message_count": "number",
+        "message_type": "string",
+        "topic": "string"
+      }
+    ],
+    "window_end_ns": "null",
+    "window_start_ns": "null"
+  },
+  "schema_version": "number",
+  "summary": {
+    "compression_format": "null",
+    "compression_mode": "null",
+    "display_name": "string",
+    "duration_ns": "number",
+    "end_time_ns": "number",
+    "files": [
+      {
+        "message_count": "number",
+        "path": "string",
+        "size_bytes": "number"
+      }
+    ],
+    "input_kind": "string",
+    "input_path": "string",
+    "issues": [],
+    "message_count": "number",
+    "metadata_version": "number",
+    "ros_distro": "string",
+    "start_time_ns": "number",
+    "storage_format": "string",
+    "topics": [
+      {
+        "connection_count": "number",
+        "decode_check": "null",
+        "definition_format": "string",
+        "message_count": "number",
+        "message_type": "string",
+        "name": "string",
+        "offered_qos_profiles": [],
+        "schema_source": "string",
+        "serialization_format": "string",
+        "type_hash": "string"
+      }
+    ],
+    "type_profile": {
+      "name": "string",
+      "source": "string"
+    },
+    "user_definition_types": []
+  },
+  "sync": "null",
+  "tool_version": "string"
+}

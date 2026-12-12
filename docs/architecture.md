@@ -16,9 +16,11 @@ This file records the main design decisions.
 
 ## Module boundaries
 
-`cli | gui -> application services -> analysis / extraction / reporting -> reader interface`
+`cli | gui | external tools -> api -> application services -> analysis / extraction / reporting -> reader interface`
 
 The GUI is a second front end over the same services: it holds no analysis logic.
+External tools (such as `bagintel-mcp`) import only `bagintel.api`, the public and
+versioned surface described in [api.md](api.md). Everything else is internal.
 
 Only `readers/` and `schemas/` import `rosbags` or `mcap`. Analysis takes
 normalized `MessageRecord` / `DecodedRecord` objects with integer-nanosecond log
@@ -28,8 +30,9 @@ time and, separately, header time.
 
 | Module | Role |
 |---|---|
-| `core/models.py` | Frozen dataclasses: `BagSummary`, `TopicInfo`, `MessageRecord`, `DecodedRecord`, `Issue`... and `to_jsonable` |
-| `core/errors.py` | `BagIntelError` hierarchy with CLI exit codes and hints |
+| `api.py` | The public Python API: re-exports the operations, writers, JSON builders, result types and errors (see api.md) |
+| `core/models.py` | Frozen dataclasses: `BagSummary`, `TopicInfo`, `MessageRecord`, `DecodedRecord`, `Issue`... `to_jsonable` and `ProgressFn` |
+| `core/errors.py` | `BagIntelError` hierarchy with stable `code`s, CLI exit codes and hints |
 | `core/paths.py`, `core/timefmt.py`, `core/logging.py` | Safe path joins, ns-precise display formatting, JSON-lines logging |
 | `readers/detector.py` | Content-based detection; `metadata.yaml` is the source of truth for split bags |
 | `readers/metadata.py` | `metadata.yaml` parser (v1-v9) |
@@ -56,6 +59,7 @@ time and, separately, header time.
 | `reporting/{json,markdown,html}_report.py`, `report_output.py` | Renderers and the report writer (HTML embeds plots) |
 | `reporting/text.py` | Text lines for sensors and TF used by the terminal, Markdown and HTML outputs |
 | `core/optional.py` | Fail-fast checks for optional dependencies (pyarrow, matplotlib, jinja2) |
+| `reporting/json_output.py` | `JSON_SCHEMA_VERSION` (defined only here) and the summary, topics, export and profiles JSON documents |
 | `reporting/io.py` | Output-location checks, overwrite protection, atomic writes, strict JSON |
 | `reporting/plots.py`, `reporting/analysis_output.py` | matplotlib PNGs (Agg) and `analysis.json` |
 | `reporting/rates_output.py` | `rates.json` / `rates.csv`, atomic writes, overwrite and source-folder protection |
@@ -66,8 +70,11 @@ time and, separately, header time.
 | `gui/` | PySide6 front end: `main_window`, panels, dialogs, item models; `tasks.py` runs services in a worker thread with progress and cancellation |
 
 `tests/unit/test_import_boundaries.py` enforces that no module imports ROS, that
-only `readers/` and `schemas/` import `rosbags`/`mcap`, and that only `gui/` imports Qt
-(the CLI never loads it).
+only `readers/` and `schemas/` import `rosbags`/`mcap`, that only `gui/` imports Qt
+(the CLI never loads it), that only `cli/` and `gui/` write to stdout, and that
+`bagintel.api` loads no front-end or optional package. `tests/unit/test_api_contract.py`
+and `tests/integration/test_json_contract.py` guard the public API and JSON shapes
+against `tests/golden/`.
 
 Cancellation: the GUI runs each task under `cancellable(token)`. The reader calls
 `check_cancelled()` every 256 messages and raises `OperationCancelled`, which the services

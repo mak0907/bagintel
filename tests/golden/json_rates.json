@@ -1,0 +1,75 @@
+{
+  "bag_start_ns": "number",
+  "config": {
+    "end_s": "null",
+    "exact_quantile_limit": "number",
+    "gap_factor": "number",
+    "gap_threshold_ms": "null",
+    "header_time": "bool",
+    "log_time": "bool",
+    "start_s": "null",
+    "topics": "null",
+    "type_profile": "string"
+  },
+  "display_name": "string",
+  "elapsed_s": "number",
+  "generated_at": "string",
+  "input_path": "string",
+  "issues": [
+    {
+      "code": "string",
+      "message": "string",
+      "severity": "string",
+      "topic": "string"
+    }
+  ],
+  "kind": "string",
+  "messages_scanned": "number",
+  "schema_version": "number",
+  "tool_version": "string",
+  "topics": [
+    {
+      "header_error_example": "null",
+      "header_status_counts": {
+        "<key>": "number"
+      },
+      "header_time": "null|object",
+      "log_time": {
+        "average_rate_over_span_hz": "null|number",
+        "backward_count": "number",
+        "count": "number",
+        "duplicate_count": "number",
+        "first_ns": "number",
+        "gap_count": "number",
+        "gap_threshold_basis": "null|string",
+        "gap_threshold_ns": "null|number",
+        "largest_backward_ns": "null",
+        "largest_gaps": [
+          "array|object"
+        ],
+        "last_ns": "number",
+        "max_ns": "number",
+        "max_period_ns": "null|number",
+        "mean_period_ns": "null|number",
+        "mean_rate_hz": "null|number",
+        "median_period_ns": "null|number",
+        "median_rate_hz": "null|number",
+        "min_ns": "number",
+        "min_period_ns": "null|number",
+        "order": "string",
+        "p95_period_ns": "null|number",
+        "p99_period_ns": "null|number",
+        "period_count": "number",
+        "quantile_method": "string",
+        "source": "string",
+        "span_ns": "number",
+        "std_period_ns": "null|number"
+      },
+      "message_count": "number",
+      "message_type": "string",
+      "topic": "string"
+    }
+  ],
+  "window_end_ns": "null",
+  "window_start_ns": "null"
+}

@@ -1,0 +1,76 @@
+{
+  "bag_start_ns": "number",
+  "config": {
+    "algorithm": "string",
+    "allow_mixed": "bool",
+    "end_s": "null",
+    "offset_sign": "string",
+    "one_to_one": "bool",
+    "reference": "string",
+    "start_s": "null",
+    "targets": [
+      "string"
+    ],
+    "timestamp_source": "string",
+    "tolerance_ns": "number"
+  },
+  "display_name": "string",
+  "elapsed_s": "number",
+  "generated_at": "string",
+  "input_path": "string",
+  "issues": [],
+  "kind": "string",
+  "messages_scanned": "number",
+  "note": "string",
+  "pairs": [
+    {
+      "histogram": {
+        "bin_edges_ns": [
+          "number"
+        ],
+        "counts": [
+          "number"
+        ]
+      },
+      "match_ratio": "number",
+      "matched": "number",
+      "mixed_sources": "bool",
+      "offsets": {
+        "abs_max_ns": "number",
+        "abs_mean_ns": "number",
+        "abs_median_ns": "number",
+        "abs_p95_ns": "number",
+        "count": "number",
+        "signed_max_ns": "number",
+        "signed_mean_ns": "number",
+        "signed_median_ns": "number",
+        "signed_min_ns": "number"
+      },
+      "overlap_end_ns": "number",
+      "overlap_start_ns": "number",
+      "reference": "string",
+      "reference_count": "number",
+      "reference_source": "string",
+      "reused_targets": "number",
+      "target": "string",
+      "target_count": "number",
+      "target_source": "string",
+      "unmatched_reference": "number",
+      "unmatched_target": "number"
+    }
+  ],
+  "schema_version": "number",
+  "sources": [
+    {
+      "excluded_stamps": {},
+      "fallback": "bool",
+      "message_type": "string",
+      "messages": "number",
+      "out_of_order_steps": "number",
+      "source": "string",
+      "topic": "string",
+      "used_stamps": "number"
+    }
+  ],
+  "tool_version": "string"
+}

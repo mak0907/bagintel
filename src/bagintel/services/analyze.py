@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,12 +21,11 @@ from bagintel.analysis.sensors import (
 from bagintel.analysis.series import DEFAULT_MAX_POINTS
 from bagintel.core.errors import InvalidInputError
 from bagintel.core.logging import get_logger
-from bagintel.core.models import DecodeStatus, Issue
+from bagintel.core.models import DecodeStatus, Issue, ProgressFn
 from bagintel.inventory.scanner import open_bag
 from bagintel.services.rates import to_ns
 
 log = get_logger("analyze")
-ProgressFn = Callable[[int, int | None], None]
 
 
 @dataclass(frozen=True)

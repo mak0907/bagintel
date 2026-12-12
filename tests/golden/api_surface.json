@@ -1,0 +1,1257 @@
+{
+  "AnalysisReport": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "input_path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "display_name"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "tool_version"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "generated_at"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bag_start_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "messages_scanned"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "elapsed_s"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "quality"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sensors"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "tf"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "issues"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "plots"
+    }
+  ],
+  "BagIntelError": null,
+  "BagReadError": null,
+  "BagSummary": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "input_path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "display_name"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "input_kind"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "storage_format"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "metadata_version"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ros_distro"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "start_time_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "end_time_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "duration_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message_count"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topics"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "files"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "type_profile"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "user_definition_types"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "compression_format"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "compression_mode"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "issues"
+    }
+  ],
+  "CancelToken": null,
+  "DEFAULT_PROFILE": null,
+  "ExportResult": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "spec"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message_type"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "columns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "skipped_fields"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "missing_values"
+    },
+    {
+      "default": "<factory>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "skipped_messages"
+    }
+  ],
+  "ExportSpec": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out"
+    },
+    {
+      "default": "'parquet'",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "format"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "fields"
+    },
+    {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "include_binary"
+    }
+  ],
+  "FieldInfo": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "kind"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ros_type"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "numeric"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "array"
+    }
+  ],
+  "FieldPathError": null,
+  "FullReport": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "tool_version"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "generated_at"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "elapsed_s"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "summary"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rates"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "analysis"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sync"
+    }
+  ],
+  "InvalidInputError": null,
+  "Issue": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "severity"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "code"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    }
+  ],
+  "JSON_SCHEMA_VERSION": null,
+  "OperationCancelled": null,
+  "PreviewMessage": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "index"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "log_time_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "header_time_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "status"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "error"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "root"
+    }
+  ],
+  "ProgressFn": [
+    {
+      "default": "<required>",
+      "kind": "VAR_POSITIONAL",
+      "name": "args"
+    },
+    {
+      "default": "<required>",
+      "kind": "VAR_KEYWORD",
+      "name": "kwargs"
+    }
+  ],
+  "RatesReport": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "input_path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "display_name"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "tool_version"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "generated_at"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bag_start_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "window_start_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "window_end_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "messages_scanned"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "elapsed_s"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topics"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "issues"
+    }
+  ],
+  "SchemaDefinitionError": null,
+  "Series": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "time_source"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bag_start_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "t_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "values"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "total_messages"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "skipped_messages"
+    }
+  ],
+  "Severity": null,
+  "SyncReport": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "input_path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "display_name"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "tool_version"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "generated_at"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "note"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bag_start_ns"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "messages_scanned"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "elapsed_s"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sources"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pairs"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "issues"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "plots"
+    }
+  ],
+  "TopicInfo": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "name"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message_type"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message_count"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "serialization_format"
+    },
+    {
+      "default": "()",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "offered_qos_profiles"
+    },
+    {
+      "default": "1",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "connection_count"
+    },
+    {
+      "default": "<SchemaSource.MISSING: 'missing'>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "schema_source"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "definition_format"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "type_hash"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "decode_check"
+    }
+  ],
+  "TopicPreview": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message_type"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "messages"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bag_start_ns"
+    }
+  ],
+  "UnsupportedFormatError": null,
+  "__version__": null,
+  "all_topic_specs": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "summary"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "fmt"
+    },
+    {
+      "default": "False",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "include_binary"
+    }
+  ],
+  "analysis_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    }
+  ],
+  "analyze_bag": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "topics"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "20000",
+      "kind": "KEYWORD_ONLY",
+      "name": "max_plot_points"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    }
+  ],
+  "analyze_rates": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "topics"
+    },
+    {
+      "default": "True",
+      "kind": "KEYWORD_ONLY",
+      "name": "log_time"
+    },
+    {
+      "default": "True",
+      "kind": "KEYWORD_ONLY",
+      "name": "header_time"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "gap_ms"
+    },
+    {
+      "default": "3.0",
+      "kind": "KEYWORD_ONLY",
+      "name": "gap_factor"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "exact_limit"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    }
+  ],
+  "analyze_sync": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "reference"
+    },
+    {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "targets"
+    },
+    {
+      "default": "'header'",
+      "kind": "KEYWORD_ONLY",
+      "name": "timestamp_source"
+    },
+    {
+      "default": "'20'",
+      "kind": "KEYWORD_ONLY",
+      "name": "tolerance_ms"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "one_to_one"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "allow_mixed"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    }
+  ],
+  "available_profiles": [],
+  "build_report": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "gap_ms"
+    },
+    {
+      "default": "3.0",
+      "kind": "KEYWORD_ONLY",
+      "name": "gap_factor"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "sync_reference"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "sync_topics"
+    },
+    {
+      "default": "'header'",
+      "kind": "KEYWORD_ONLY",
+      "name": "sync_source"
+    },
+    {
+      "default": "'20'",
+      "kind": "KEYWORD_ONLY",
+      "name": "sync_tolerance_ms"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "sync_allow_mixed"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "stage"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    }
+  ],
+  "cancellable": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "token"
+    }
+  ],
+  "export_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "results"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "left_out"
+    }
+  ],
+  "export_topics": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "specs"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "overwrite"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "skip_undecodable"
+    },
+    {
+      "default": "10000",
+      "kind": "KEYWORD_ONLY",
+      "name": "chunk_rows"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "left_out"
+    }
+  ],
+  "extract_series": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "fields"
+    },
+    {
+      "default": "'log'",
+      "kind": "KEYWORD_ONLY",
+      "name": "time_source"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "end_s"
+    },
+    {
+      "default": "20000",
+      "kind": "KEYWORD_ONLY",
+      "name": "max_points"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "progress"
+    }
+  ],
+  "infer_format": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "fmt"
+    }
+  ],
+  "inspect_bag": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "check_decode"
+    }
+  ],
+  "list_fields": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    }
+  ],
+  "load_export_config": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    }
+  ],
+  "preview_messages": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "topic"
+    },
+    {
+      "default": "20",
+      "kind": "KEYWORD_ONLY",
+      "name": "limit"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "start_s"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "ros_profile"
+    },
+    {
+      "default": "None",
+      "kind": "KEYWORD_ONLY",
+      "name": "msg_defs"
+    }
+  ],
+  "profiles_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "names"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "default"
+    }
+  ],
+  "rates_to_csv": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    }
+  ],
+  "rates_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    }
+  ],
+  "report_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rep"
+    },
+    {
+      "default": "None",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "plot_files"
+    }
+  ],
+  "summary_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "s"
+    }
+  ],
+  "sync_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    }
+  ],
+  "to_jsonable": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "obj"
+    }
+  ],
+  "topics_to_json": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "s"
+    }
+  ],
+  "write_analysis": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "overwrite"
+    },
+    {
+      "default": "True",
+      "kind": "KEYWORD_ONLY",
+      "name": "plots"
+    }
+  ],
+  "write_rates": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "overwrite"
+    }
+  ],
+  "write_report": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rep"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    },
+    {
+      "default": "('html', 'markdown', 'json')",
+      "kind": "KEYWORD_ONLY",
+      "name": "formats"
+    },
+    {
+      "default": "True",
+      "kind": "KEYWORD_ONLY",
+      "name": "plots"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "overwrite"
+    }
+  ],
+  "write_sync": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+    },
+    {
+      "default": "False",
+      "kind": "KEYWORD_ONLY",
+      "name": "overwrite"
+    },
+    {
+      "default": "True",
+      "kind": "KEYWORD_ONLY",
+      "name": "plots"
+    }
+  ]
+}

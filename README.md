@@ -121,6 +121,7 @@ reported as `schema_missing`.
 - [`docs/limitations.md`](https://github.com/mak0907/bagintel/blob/main/docs/limitations.md): what is not supported, with workarounds.
 - [`docs/compatibility.md`](https://github.com/mak0907/bagintel/blob/main/docs/compatibility.md): what was tested, with results.
 - [`docs/architecture.md`](https://github.com/mak0907/bagintel/blob/main/docs/architecture.md): design and code layout.
+- [`docs/api.md`](https://github.com/mak0907/bagintel/blob/main/docs/api.md): the public Python API (`bagintel.api`) and its versioning rules.
 
 ## Development
 

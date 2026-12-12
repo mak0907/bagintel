@@ -5,9 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from bagintel.core.models import to_jsonable
+from bagintel.reporting.json_output import JSON_SCHEMA_VERSION
 from bagintel.reporting.report_models import merge_issues
-
-JSON_SCHEMA_VERSION = 1
 
 
 def report_to_json(rep: Any, plot_files: dict[str, list[str]] | None = None) -> dict:

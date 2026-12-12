@@ -14,8 +14,7 @@ from bagintel.reporting.io import (
     dumps_json,
     refuse_existing,
 )
-
-JSON_SCHEMA_VERSION = 1
+from bagintel.reporting.json_output import JSON_SCHEMA_VERSION
 
 
 def sync_to_json(report: Any) -> dict:

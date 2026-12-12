@@ -1,0 +1,291 @@
+{
+  "bag_start_ns": "number",
+  "config": {
+    "end_s": "null",
+    "max_plot_points": "number",
+    "start_s": "null",
+    "time_basis_for_series": "string",
+    "topics": "null",
+    "type_profile": "string"
+  },
+  "display_name": "string",
+  "elapsed_s": "number",
+  "generated_at": "string",
+  "input_path": "string",
+  "issues": [
+    {
+      "code": "string",
+      "message": "string",
+      "severity": "string",
+      "topic": "null|string"
+    }
+  ],
+  "kind": "string",
+  "messages_scanned": "number",
+  "quality": [
+    {
+      "decode_counts": {
+        "<key>": "number"
+      },
+      "empty_frame_id_messages": "number",
+      "first_decode_error": "null",
+      "first_decode_error_log_ns": "null",
+      "frame_ids": {
+        "<key>": "number"
+      },
+      "has_header": "bool",
+      "message_type": "string",
+      "messages": "number",
+      "nonfinite_messages": "number",
+      "nonfinite_values": {
+        "<key>": "number"
+      },
+      "other_frame_id_messages": "number",
+      "topic": "string"
+    }
+  ],
+  "schema_version": "number",
+  "sensors": [
+    {
+      "angle_increment_rad": "number",
+      "angle_max_rad": "number",
+      "angle_min_rad": "number",
+      "angular_velocity": {
+        "x": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "y": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "z": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        }
+      },
+      "angular_z": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      },
+      "bbox_xy_m": {
+        "x_max": "number",
+        "x_min": "number",
+        "y_max": "number",
+        "y_min": "number"
+      },
+      "beam_count_mismatch_messages": "number",
+      "beams_max": "number",
+      "beams_min": "number",
+      "child_frame_ids": {
+        "<key>": "number"
+      },
+      "displacement_odom_frame": {
+        "dx_m": "number",
+        "dy_m": "number",
+        "dz_m": "number"
+      },
+      "displacement_start_frame": {
+        "dyaw_rad": "number",
+        "forward_m": "number",
+        "left_m": "number"
+      },
+      "duplicate_name_messages": "number",
+      "empty_payload_messages": "number",
+      "end_pose": {
+        "x": "number",
+        "y": "number",
+        "yaw_rad": "number",
+        "z": "number"
+      },
+      "expected_beams": "number",
+      "frame_ids": {
+        "<key>": "number"
+      },
+      "geometry_changed_messages": "number",
+      "inconsistency": "null|string",
+      "inconsistent_messages": "number",
+      "intensities_length_mismatch_messages": "number",
+      "joint_names": [
+        "string"
+      ],
+      "joints": {
+        "<key>": {
+          "effort": {
+            "count": "number",
+            "max": "null",
+            "mean": "null",
+            "min": "null",
+            "std": "null"
+          },
+          "position": {
+            "count": "number",
+            "max": "number",
+            "mean": "number",
+            "min": "number",
+            "std": "number"
+          },
+          "velocity": {
+            "count": "number",
+            "max": "null",
+            "mean": "null",
+            "min": "null",
+            "std": "null"
+          }
+        }
+      },
+      "kind": "string",
+      "length_mismatch": {
+        "<key>": "number"
+      },
+      "linear_acceleration": {
+        "x": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "y": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        },
+        "z": {
+          "count": "number",
+          "max": "number",
+          "mean": "number",
+          "min": "number",
+          "std": "number"
+        }
+      },
+      "linear_acceleration_norm": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      },
+      "linear_speed_xy": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      },
+      "linear_x": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      },
+      "max_quaternion_norm_error": "number",
+      "message_type": "string",
+      "messages": "number",
+      "messages_with_effort": "number",
+      "messages_with_position": "number",
+      "messages_with_velocity": "number",
+      "name_set_changes": "number",
+      "net_yaw_change_rad": "number",
+      "non_unit_quaternions": "number",
+      "orientation_provided_messages": "number",
+      "path_length_xy_m": "number",
+      "payload_bytes": {
+        "count": "number",
+        "max": "null|number",
+        "mean": "null|number",
+        "min": "null|number",
+        "std": "null|number"
+      },
+      "range_max_m": "number",
+      "range_min_m": "number",
+      "ranges_above_max": "number",
+      "ranges_below_min": "number",
+      "ranges_nan": "number",
+      "ranges_neg_inf": "number",
+      "ranges_pos_inf": "number",
+      "ranges_total": "number",
+      "ranges_valid": "number",
+      "scan_time_s": "number",
+      "start_pose": {
+        "x": "number",
+        "y": "number",
+        "yaw_rad": "number",
+        "z": "number"
+      },
+      "topic": "string",
+      "total_abs_rotation_rad": "number",
+      "valid_range_m": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      },
+      "valid_ratio": "number",
+      "variants": {
+        "<key>": "number"
+      },
+      "z": {
+        "count": "number",
+        "max": "number",
+        "mean": "number",
+        "min": "number",
+        "std": "number"
+      }
+    }
+  ],
+  "tf": {
+    "children_with_multiple_parents": {
+      "<key>": [
+        "string"
+      ]
+    },
+    "edges": [
+      {
+        "child": "string",
+        "first_stamp_ns": "number",
+        "last_stamp_ns": "number",
+        "max_period_ns": "null|number",
+        "median_rate_hz": "null|number",
+        "parent": "string",
+        "static": "bool",
+        "topics": [
+          "string"
+        ],
+        "transforms": "number"
+      }
+    ],
+    "empty_frame_ids": "number",
+    "frames": [
+      "string"
+    ],
+    "kind": "string",
+    "messages": "number",
+    "non_unit_quaternions": "number",
+    "roots": [
+      "string"
+    ],
+    "self_loops": "number",
+    "topics": [
+      "string"
+    ],
+    "transforms": "number"
+  },
+  "tool_version": "string"
+}

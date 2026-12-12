@@ -65,3 +65,39 @@ def test_cli_does_not_load_qt() -> None:
     out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
                          check=True)
     assert out.stdout.strip() == "[]"
+
+
+FRONT_ENDS = {"cli", "gui"}
+
+
+def _stdout_uses(path: Path) -> list[str]:
+    """``print(...)`` calls, ``sys.stdout`` and ``rich`` consoles in one module."""
+    found = []
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+                and node.func.id == "print":
+            found.append(f"print() line {node.lineno}")
+        elif isinstance(node, ast.Attribute) and node.attr == "stdout" \
+                and isinstance(node.value, ast.Name) and node.value.id == "sys":
+            found.append(f"sys.stdout line {node.lineno}")
+        elif isinstance(node, ast.ImportFrom) and node.module == "rich.console":
+            found.append(f"rich.console import line {node.lineno}")
+    return found
+
+
+def test_library_code_never_writes_stdout() -> None:
+    """Only the front ends may write to stdout: the MCP stdio transport and ``--json``
+    pipelines rely on library code staying silent there."""
+    bad = {str(p.relative_to(PKG)): u for p in PKG.rglob("*.py")
+           if p.relative_to(PKG).parts[0] not in FRONT_ENDS and (u := _stdout_uses(p))}
+    assert bad == {}
+
+
+def test_public_api_loads_no_front_end_or_optional_packages() -> None:
+    heavy = ("typer", "rich", "PySide6", "shiboken6", "matplotlib", "pyarrow", "jinja2",
+             *sorted(ROS_MODULES))
+    code = ("import sys, bagintel.api\n"
+            f"print(sorted(m for m in sys.modules if m.split('.')[0] in {heavy!r}))")
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
+                         check=True)
+    assert out.stdout.strip() == "[]"

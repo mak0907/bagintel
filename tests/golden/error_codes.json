@@ -1,0 +1,9 @@
+{
+  "BagIntelError": "error",
+  "BagReadError": "bag_unreadable",
+  "FieldPathError": "field_path",
+  "InvalidInputError": "invalid_input",
+  "OperationCancelled": "cancelled",
+  "SchemaDefinitionError": "schema_definition",
+  "UnsupportedFormatError": "unsupported_format"
+}

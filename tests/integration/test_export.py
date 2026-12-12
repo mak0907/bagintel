@@ -153,7 +153,8 @@ def test_cli_export(fx: Path, tmp_path: Path) -> None:
     r = runner.invoke(app, ["export", str(fx / "jazzy_mcap"), "--topic", "/odom", "--fields",
                             "pose.pose.position.x,pose.pose.position.y", "--out", str(out)])
     assert r.exit_code == 0, r.output
-    assert "20 rows" in r.output and out.exists()
+    # rich wraps at the terminal width, and the tmp path is long: compare without line breaks
+    assert "20 rows" in " ".join(r.output.split()) and out.exists()
     r = runner.invoke(app, ["export", str(fx / "jazzy_mcap"), "--topic", "/odom"])
     assert r.exit_code == 3 and "--out" in r.output
     r = runner.invoke(app, ["export", str(fx / "jazzy_mcap"), "--topic", "/odom", "--fields",

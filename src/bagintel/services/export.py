@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,7 +11,7 @@ from typing import Any
 from bagintel import __version__
 from bagintel.core.errors import BagIntelError, InvalidInputError
 from bagintel.core.logging import get_logger
-from bagintel.core.models import DecodeStatus, to_jsonable
+from bagintel.core.models import DecodeStatus, ProgressFn, to_jsonable
 from bagintel.extraction.export import open_sink
 from bagintel.extraction.field_paths import Column, FieldPathError, extract, plan_columns
 from bagintel.inventory.scanner import open_bag
@@ -20,7 +19,6 @@ from bagintel.reporting.io import atomic_write_text, check_output_dir, dumps_jso
 from bagintel.services.rates import to_ns
 
 log = get_logger("export")
-ProgressFn = Callable[[int, int | None], None]
 FORMATS = ("csv", "parquet")
 SIDECAR_SUFFIX = ".meta.json"
 

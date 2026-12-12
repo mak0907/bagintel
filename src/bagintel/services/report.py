@@ -9,14 +9,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from bagintel import __version__
-from bagintel.core.models import BagSummary
+from bagintel.core.models import BagSummary, ProgressFn
 from bagintel.inventory.scanner import inspect_bag
 from bagintel.services.analyze import AnalysisReport, analyze_bag
 from bagintel.services.rates import RatesReport, analyze_rates
 from bagintel.services.sync import SyncReport, analyze_sync
 
 StageFn = Callable[[str], None]
-ProgressFn = Callable[[int, int | None], None]
 
 
 @dataclass(frozen=True)

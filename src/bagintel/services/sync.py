@@ -9,7 +9,6 @@ from __future__ import annotations
 import time
 from array import array
 from collections import Counter
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,11 +25,10 @@ from bagintel.analysis.synchronization import (
     summarize_pair,
 )
 from bagintel.core.errors import InvalidInputError
-from bagintel.core.models import HeaderStatus, Issue, Severity
+from bagintel.core.models import HeaderStatus, Issue, ProgressFn, Severity
 from bagintel.inventory.scanner import open_bag
 from bagintel.services.rates import to_ns
 
-ProgressFn = Callable[[int, int | None], None]
 DISCLAIMER = ("Offsets compare recorded timestamps. They show how closely the stored "
               "timestamps align, not how accurately the sensors were synchronized.")
 

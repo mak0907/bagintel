@@ -25,9 +25,14 @@ from rich.text import Text
 from bagintel import __version__
 from bagintel.core.errors import BagIntelError, InvalidInputError
 from bagintel.core.logging import configure_logging, get_logger
-from bagintel.core.models import BagSummary, to_jsonable
+from bagintel.core.models import BagSummary
 from bagintel.core.optional import require
-from bagintel.core.timefmt import iso_utc
+from bagintel.reporting.json_output import (
+    export_to_json,
+    profiles_to_json,
+    summary_to_json,
+    topics_to_json,
+)
 
 app = typer.Typer(
     name="bagintel",
@@ -39,8 +44,6 @@ app = typer.Typer(
 log = get_logger("cli")
 out = Console()
 err = Console(stderr=True)
-
-JSON_SCHEMA_VERSION = 1
 
 BagPath = Annotated[Path, typer.Argument(
     help="Bag directory (with metadata.yaml), .mcap file or rosbag2 .db3 file.",
@@ -83,15 +86,6 @@ def _run(command: str, fn: Callable[[], Any]) -> Any:
                                 f"{type(exc).__name__}: {exc}"), highlight=False)
         err.print("Please report this with the command you ran (--log-level debug helps).")
         raise typer.Exit(1) from None
-
-
-def _summary_json(s: BagSummary) -> dict[str, Any]:
-    data = to_jsonable(s)
-    data["start_time_iso"] = iso_utc(s.start_time_ns)
-    data["end_time_iso"] = iso_utc(s.end_time_ns)
-    data["total_size_bytes"] = s.total_size_bytes
-    data["time_basis"] = "log_time"
-    return {"schema_version": JSON_SCHEMA_VERSION, "tool_version": __version__, "bag": data}
 
 
 def _print_json(data: Any) -> None:
@@ -137,7 +131,7 @@ def inspect(
     """Validate a bag and show a compact summary with any issues."""
     s = _run("inspect", lambda: _inspect(path, ros_profile, msg_defs, check_decode))
     if as_json:
-        _print_json(_summary_json(s))
+        _print_json(summary_to_json(s))
         return
     from bagintel.cli.render import render_summary
 
@@ -163,9 +157,7 @@ def topics(
     }[sort]
     s = dataclasses.replace(s, topics=tuple(sorted(s.topics, key=key)))
     if as_json:
-        _print_json({"schema_version": JSON_SCHEMA_VERSION, "tool_version": __version__,
-                     "bag": str(s.input_path), "topics": to_jsonable(s.topics),
-                     "issues": to_jsonable(s.issues)})
+        _print_json(topics_to_json(s))
         return
     from bagintel.cli.render import render_issues, render_topics
 
@@ -517,8 +509,7 @@ def export(
 
     results = _run("export", work)
     if as_json:
-        _print_json({"schema_version": JSON_SCHEMA_VERSION, "kind": "export",
-                     "exports": to_jsonable(results), "left_out": left_out})
+        _print_json(export_to_json(results, left_out))
         return
     for r in results:
         out.print(f"{r.spec.topic} -> {r.spec.out} ({r.spec.format}): {r.rows:,} rows, "
@@ -619,7 +610,7 @@ def profiles(as_json: JsonOpt = False) -> None:
 
     names = available_profiles()
     if as_json:
-        _print_json({"profiles": list(names), "default": DEFAULT_PROFILE})
+        _print_json(profiles_to_json(names, DEFAULT_PROFILE))
         return
     for n in names:
         out.print(f"{n}{'  (default)' if n == DEFAULT_PROFILE else ''}", highlight=False)

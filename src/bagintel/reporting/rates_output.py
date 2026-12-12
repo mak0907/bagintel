@@ -13,8 +13,8 @@ from bagintel.reporting.io import (
     dumps_json,
     refuse_existing,
 )
+from bagintel.reporting.json_output import JSON_SCHEMA_VERSION
 
-JSON_SCHEMA_VERSION = 1
 CSV_FIELDS = [
     "topic", "message_type", "source", "count", "period_count", "median_rate_hz",
     "mean_rate_hz", "average_rate_over_span_hz", "mean_period_ns", "median_period_ns",

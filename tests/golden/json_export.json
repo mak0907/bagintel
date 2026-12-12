@@ -1,0 +1,32 @@
+{
+  "exports": [
+    {
+      "columns": [
+        {
+          "kind": "string",
+          "name": "string",
+          "ros_type": "null|string"
+        }
+      ],
+      "message_type": "string",
+      "missing_values": {},
+      "rows": "number",
+      "skipped_fields": [],
+      "skipped_messages": {},
+      "spec": {
+        "fields": [
+          "string"
+        ],
+        "format": "string",
+        "include_binary": "bool",
+        "out": "string",
+        "topic": "string"
+      }
+    }
+  ],
+  "kind": "string",
+  "left_out": {
+    "<key>": "string"
+  },
+  "schema_version": "number"
+}

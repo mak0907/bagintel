@@ -22,6 +22,7 @@ upload is permanent (a version number can never be reused on PyPI, even after de
    pip install -e ".[gui,dev,release]"
    python -m pytest
    ruff check src tests scripts
+   git diff --stat v<previous> -- tests/golden/   # API/JSON changes: listed in CHANGELOG?
    rm -rf dist && python -m build          # dist/bagintel-X.Y.Z.tar.gz and .whl
    twine check --strict dist/*
    ```

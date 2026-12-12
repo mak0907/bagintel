@@ -6,10 +6,14 @@ objects. All timestamps are integer nanoseconds since the Unix epoch.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, fields, is_dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
+
+#: Progress callback used by every long operation: (messages done, total or None).
+ProgressFn = Callable[[int, int | None], None]
 
 
 class StorageFormat(StrEnum):
