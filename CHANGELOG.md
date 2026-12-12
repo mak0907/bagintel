@@ -2,7 +2,12 @@
 
 All notable changes to bagintel. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.2.0 (2026-12-12)
+
+Adds a public Python API for external tools. The CLI and its JSON output are unchanged,
+apart from the fixes below (message constants no longer appear as fields or export
+columns).
+Used by the new MCP server, [bagintel-mcp](https://github.com/mak0907/bagintel/tree/main/mcp).
 
 ### Python API
 

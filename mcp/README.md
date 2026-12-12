@@ -4,9 +4,8 @@ An [MCP](https://modelcontextprotocol.io) server that lets coding agents (Claude
 Cursor, Codex, Gemini CLI, VS Code and others) inspect and analyze **ROS 2 bags** with
 [bagintel](https://github.com/mak0907/bagintel), **without installing ROS**.
 
-> **Status: pre-alpha.** All tools work: read-only analysis, exports and reports, with
-> size limits, allowed folders, progress and cancel. Not yet on PyPI (it needs
-> bagintel 0.2.0).
+> **Status: alpha.** All tools work: read-only analysis, exports and reports, with
+> size limits, allowed folders, progress and cancel.
 
 - **Read-only:** bags are never modified. Every tool is marked `readOnlyHint`.
 - **Local:** runs as a subprocess of your agent over stdio. Bag paths are paths on your
@@ -91,9 +90,9 @@ bagintel-mcp [--root DIR]... [--max-result-chars N]
 
 ## Install
 
-Needs Python 3.12+ on Linux. Once released on PyPI, agents can run it with no install
-step through [uv](https://docs.astral.sh/uv/): the command is `uvx bagintel-mcp`.
-Or install it yourself: `pipx install bagintel-mcp` (the command is then `bagintel-mcp`).
+Needs Python 3.12+ on Linux. Agents can run it with no install step through
+[uv](https://docs.astral.sh/uv/): the command is `uvx bagintel-mcp`. Or install it
+yourself: `pipx install bagintel-mcp` (the command is then `bagintel-mcp`).
 
 ## Add it to your agent
 
@@ -133,7 +132,7 @@ args = ["bagintel-mcp"]
 
 This package lives in the `mcp/` folder of the bagintel repository and uses only
 `bagintel.api`, bagintel's public and versioned Python API (a test enforces this).
-Until bagintel 0.2.0 is on PyPI, install it against the bagintel code in this repo:
+To work on both packages at once, install it against the bagintel code in this repo:
 
 ```bash
 cd mcp

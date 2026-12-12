@@ -1,0 +1,5 @@
+# Extra files in the source distribution (the wheel holds only the package).
+include CHANGELOG.md LICENSE README.md
+graft tests
+graft scripts
+global-exclude __pycache__ *.py[cod]

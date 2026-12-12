@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bagintel-mcp"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "MCP server for bagintel: lets coding agents inspect and analyze ROS 2 bags (MCAP and SQLite) without ROS"
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,7 @@ authors = [{ name = "The bagintel contributors" }]
 keywords = ["mcp", "model-context-protocol", "ros2", "rosbag", "rosbag2", "mcap", "robotics",
             "ai-agents"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: POSIX :: Linux",
