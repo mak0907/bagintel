@@ -15,7 +15,7 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
-from bagintel_mcp import __version__, tools
+from bagintel_mcp import __version__, tools, write_tools
 from bagintel_mcp.config import Config, parse
 
 INSTRUCTIONS = """\
@@ -23,7 +23,10 @@ Tools for ROS 2 bags (rosbag2 SQLite .db3 and MCAP, split or zstd-compressed, Fo
 Rolling), with no ROS installation. A bag is a directory with metadata.yaml, a .mcap
 file or a .db3 file, given as a path on the machine running this server.
 
-Bags are only read, never modified. Every result says which timestamps it used and
+Bags are only read, never modified. export_fields, export_all_topics and build_report
+write files, only to the absolute path you give, never into the bag directory, and
+never over existing files unless overwrite=true; small outputs are readable as
+resources (bagintel://outputs/...). Every result says which timestamps it used and
 what was skipped; undecodable messages and missing definitions are reported, never
 hidden. Failed calls return "[code] message" and often a "hint:" line saying what to
 try next (for example a ros_profile or custom message definitions).
@@ -49,6 +52,7 @@ def build_server(config: Config | None = None) -> MCPServer:
         website_url="https://github.com/mak0907/bagintel",
     )
     tools.register(server, config)
+    write_tools.register(server, config)
     return server
 
 

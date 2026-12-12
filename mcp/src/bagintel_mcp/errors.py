@@ -27,7 +27,7 @@ log = logging.getLogger("bagintel_mcp")
 INTERNAL_ERROR = "internal_error"
 
 # bagintel's messages are written for the CLI. Translate what has a tool equivalent;
-# anything else (export/report-only options) is left as it is.
+# anything else (--config, --all-topics, --log-level...) is left as it is.
 CLI_TO_TOOL = {
     "bagintel inspect": "inspect_bag", "bagintel topics": "list_topics",
     "bagintel rates": "topic_rates", "bagintel analyze": "analyze_quality",
@@ -36,6 +36,10 @@ CLI_TO_TOOL = {
     "--check-decode": "check_decode=true", "--start": "start_s", "--end": "end_s",
     "--timestamp-source": "timestamp_source", "--tolerance-ms": "tolerance_ms",
     "--allow-mixed": "allow_mixed=true", "--topics": "topics",
+    "--overwrite": "overwrite=true", "--skip-undecodable": "skip_undecodable=true",
+    "--no-plots": "plots=false", "--out-dir": "out_dir", "--out": "out",
+    "--include-binary": "include_binary=true", "--format": "format",
+    "bagintel export": "export_fields", "bagintel report": "build_report",
 }
 _CLI_TERMS = re.compile(
     r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(CLI_TO_TOOL, key=len, reverse=True))

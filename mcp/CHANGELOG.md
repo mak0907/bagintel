@@ -5,6 +5,17 @@ release tags are `mcp-vX.Y.Z`.
 
 ## Unreleased
 
+### Phase 4: write tools, resources, prompt
+
+- `export_fields` (one topic to CSV/Parquet), `export_all_topics` (one file per
+  topic, unexportable topics listed with the reason) and `build_report` (HTML,
+  Markdown, JSON, plots). Marked as writing tools; absolute output paths only;
+  optional packages checked before the bag is read.
+- Files the server writes are published as MCP resources
+  (`bagintel://outputs/<n>/<name>`: text, JSON, CSV, HTML, PNG up to 5 MB).
+- `diagnose_bag` prompt: the inspect, rates, quality, sync flow and a short verdict.
+- Depends on `bagintel[all]`, so Parquet and the HTML report work out of the box.
+
 ### Phase 3: safety and output size
 
 - Size budget (`--max-result-chars`, default 40,000): larger results are summarized

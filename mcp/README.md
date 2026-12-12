@@ -4,8 +4,9 @@ An [MCP](https://modelcontextprotocol.io) server that lets coding agents (Claude
 Cursor, Codex, Gemini CLI, VS Code and others) inspect and analyze **ROS 2 bags** with
 [bagintel](https://github.com/mak0907/bagintel), **without installing ROS**.
 
-> **Status: pre-alpha.** All read-only bag tools work, with size limits, allowed
-> folders, progress and cancel. Not yet on PyPI (it needs bagintel 0.2.0).
+> **Status: pre-alpha.** All tools work: read-only analysis, exports and reports, with
+> size limits, allowed folders, progress and cancel. Not yet on PyPI (it needs
+> bagintel 0.2.0).
 
 - **Read-only:** bags are never modified. Every tool is marked `readOnlyHint`.
 - **Local:** runs as a subprocess of your agent over stdio. Bag paths are paths on your
@@ -28,6 +29,23 @@ All tools are read-only. Typical flow: `inspect_bag` first, then the others.
 | `preview_messages` | The first messages of one topic as compact nested JSON (up to 20) |
 | `list_fields` | Every field path of a topic's type, with ROS type, numeric and array flags |
 | `list_profiles` | Built-in ROS 2 type profiles, the default, and the bagintel / server versions |
+
+Tools that **write files** (marked as such, so agents can ask before running them):
+
+| Tool | What it writes |
+|---|---|
+| `export_fields` | One topic's fields to `.csv` or `.parquet`, with a `.meta.json` provenance sidecar |
+| `export_all_topics` | Every exportable topic (or the given ones), all fields, one file per topic; the rest are listed with the reason |
+| `build_report` | `report.html` (self-contained), `report.md` and/or `report.json`, with plots |
+
+Outputs go only to the absolute path given, never into the bag directory, never over
+existing files unless `overwrite=true`, and inside the allowed folders when `--root`
+is set. Small outputs (`.md`, `.json`, `.csv`, `.html`, `.png` up to 5 MB) are also
+MCP resources (`bagintel://outputs/<n>/<name>`) the agent can read; only files the
+server wrote are exposed.
+
+**Prompt:** `diagnose_bag(path)` walks an agent through inspect, rates, quality and
+sync checks and asks for a short verdict with evidence.
 
 The bag tools take `ros_profile` and `msg_defs` for bags without embedded definitions,
 and the analysis tools take `topics`, `start_s` and `end_s` to narrow the work.
@@ -110,7 +128,7 @@ Until bagintel 0.2.0 is on PyPI, install it against the bagintel code in this re
 ```bash
 cd mcp
 python3 -m venv .venv
-.venv/bin/pip install -e ..                 # bagintel from the repo root
+.venv/bin/pip install -e "..[all]"          # bagintel from the repo root, with extras
 .venv/bin/pip install "mcp>=2.3,<3" "pytest>=9.2,<10" "ruff>=0.17,<0.18"
 .venv/bin/pip install --no-deps -e .        # bagintel-mcp (skips the >=0.2 pin)
 .venv/bin/python -m pytest

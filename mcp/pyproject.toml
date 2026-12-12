@@ -28,7 +28,8 @@ classifiers = [
 requires-python = ">=3.12"
 dependencies = [
     # Only bagintel.api is used: it is SemVer-covered, and 0.x minors may break it.
-    "bagintel>=0.2,<0.3",
+    # [all]: Parquet export (pyarrow) and the HTML report with plots (matplotlib, jinja2).
+    "bagintel[all]>=0.2,<0.3",
     # The official MCP Python SDK. v2 renamed FastMCP to MCPServer.
     "mcp>=2.3,<3",
 ]

@@ -34,17 +34,24 @@ def test_server_identifies_itself() -> None:
     assert "never modified" in (server.instructions or "")
 
 
-def test_every_tool_is_read_only_and_documented() -> None:
+READ_ONLY_TOOLS = ["list_profiles", "inspect_bag", "list_topics", "topic_rates",
+                   "analyze_quality", "check_sync", "preview_messages", "list_fields"]
+WRITE_TOOLS = ["export_fields", "export_all_topics", "build_report"]
+
+
+def test_every_tool_is_annotated_and_documented() -> None:
     tools = _run(_tools(build_server()))
-    assert [t.name for t in tools] == [
-        "list_profiles", "inspect_bag", "list_topics", "topic_rates", "analyze_quality",
-        "check_sync", "preview_messages", "list_fields"]
+    assert [t.name for t in tools] == READ_ONLY_TOOLS + WRITE_TOOLS
     for t in tools:
-        assert t.annotations.read_only_hint is True, t.name
+        assert t.annotations.read_only_hint is (t.name in READ_ONLY_TOOLS), t.name
         assert t.annotations.open_world_hint is False, t.name
         assert t.description and len(t.description) > 40, t.name
         # structured results need a typed return annotation, e.g. dict[str, Any], not dict
         assert t.output_schema is not None, f"{t.name} returns unstructured output"
+        assert "ctx" not in t.input_schema["properties"], t.name
+    for t in tools:
+        if t.name in WRITE_TOOLS:
+            assert t.annotations.destructive_hint is True, t.name  # overwrite=true replaces
 
 
 def test_list_profiles() -> None:
@@ -111,4 +118,6 @@ def test_cli_terms_become_tool_terms() -> None:
         "run 'list_topics check_decode=true', then msg_defs DIR"
     assert to_tool_terms("use --start/--end") == "use start_s/end_s"
     # options without a tool equivalent, and look-alikes, stay as they are
-    assert to_tool_terms("--overwrite, --start-time, x--end") == "--overwrite, --start-time, x--end"
+    assert to_tool_terms("Pass --overwrite to replace it.") == "Pass overwrite=true to replace it."
+    assert to_tool_terms("--out-dir, --out") == "out_dir, out"
+    assert to_tool_terms("--config, --start-time, x--end") == "--config, --start-time, x--end"

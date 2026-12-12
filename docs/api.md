@@ -24,6 +24,7 @@ doc = api.rates_to_json(rates)          # same document as `bagintel rates --jso
 | JSON documents | `summary_to_json`, `topics_to_json`, `rates_to_json`, `rates_to_csv`, `analysis_to_json`, `sync_to_json`, `report_to_json`, `export_to_json`, `profiles_to_json`, `to_jsonable`, `JSON_SCHEMA_VERSION` |
 | Result types | `BagSummary`, `TopicInfo`, `Issue`, `Severity`, `RatesReport`, `AnalysisReport`, `SyncReport`, `FullReport`, `TopicPreview`, `PreviewMessage`, `FieldInfo`, `Series` |
 | Progress and cancellation | `ProgressFn`, `CancelToken`, `cancellable` |
+| Optional packages | `require(module, purpose, alternative)`: raises `InvalidInputError` with an install hint if `pyarrow`, `matplotlib` or `jinja2` is missing; call it before a long read |
 | Errors | `BagIntelError`, `InvalidInputError`, `UnsupportedFormatError`, `SchemaDefinitionError`, `FieldPathError`, `BagReadError`, `OperationCancelled` |
 
 ## Guarantees

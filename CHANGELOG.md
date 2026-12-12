@@ -15,6 +15,8 @@ All notable changes to bagintel. Versions follow [Semantic Versioning](https://s
 - The JSON documents of `inspect`, `topics`, `export` and `profiles` are now built in
   the library (`summary_to_json`, `topics_to_json`, `export_to_json`,
   `profiles_to_json`) instead of the CLI. Output is unchanged.
+- `api.require`: fail fast, with an install hint, when an optional package (pyarrow,
+  matplotlib, jinja2) is missing.
 - `JSON_SCHEMA_VERSION` is defined once (`reporting/json_output.py`); still 1.
 
 ### Fixed

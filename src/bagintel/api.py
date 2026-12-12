@@ -43,6 +43,7 @@ from bagintel.core.models import (
     TopicInfo,
     to_jsonable,
 )
+from bagintel.core.optional import require
 from bagintel.extraction.field_paths import FieldPathError
 from bagintel.inventory.scanner import inspect_bag
 from bagintel.reporting.analysis_output import analysis_to_json, write_analysis
@@ -127,6 +128,7 @@ __all__ = [
     "rates_to_csv",
     "rates_to_json",
     "report_to_json",
+    "require",
     "summary_to_json",
     "sync_to_json",
     "to_jsonable",

@@ -1138,6 +1138,23 @@
       "name": "plot_files"
     }
   ],
+  "require": [
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "module"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "purpose"
+    },
+    {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "alternative"
+    }
+  ],
   "summary_to_json": [
     {
       "default": "<required>",
