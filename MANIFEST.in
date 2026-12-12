@@ -1,0 +1,9 @@
+# Extra files in the source distribution (the wheel holds only the package).
+include CHANGELOG.md LICENSE README.md requirements-lock.txt
+graft docs
+graft examples
+graft scripts
+graft tests
+prune tests/fixtures/generated
+prune not_for_release
+global-exclude __pycache__ *.py[cod]

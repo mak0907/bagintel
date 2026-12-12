@@ -1,0 +1,25 @@
+# bagintel export BAG --config examples/export_config.yaml --out-dir ./exports
+# All entries are written in one pass over the bag. Relative 'out' paths are relative
+# to --out-dir (or the current directory). Each file gets a <file>.meta.json sidecar.
+exports:
+  - topic: /odom
+    format: csv
+    out: odom.csv
+    fields:
+      - header.stamp            # expands to header.stamp.sec, header.stamp.nanosec
+      - header.frame_id
+      - pose.pose.position.x
+      - pose.pose.position.y
+      - pose.pose.orientation   # expands to .x .y .z .w
+      - twist.twist.linear.x
+      - twist.twist.angular.z
+  - topic: /imu
+    format: csv
+    out: imu.csv
+    fields:
+      - header.stamp
+      - angular_velocity
+      - linear_acceleration
+  - topic: /scan               # no 'fields': every field; Parquet keeps ranges as lists
+    format: parquet
+    out: scan.parquet

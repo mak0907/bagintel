@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bagintel"
+version = "0.1.0"
+description = "Inspect, check, analyze and export ROS 2 bags (MCAP and SQLite) without a ROS installation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The bagintel contributors" }]
+keywords = ["ros2", "rosbag", "rosbag2", "mcap", "robotics", "data-quality", "timestamps",
+            "sensor-data", "parquet"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+
+# numpy 2.5 / typer 0.29 set the floor (Python >= 3.12). Tested on 3.12, 3.13, 3.14.
+requires-python = ">=3.12"
+# Core: bag reading, CLI and numerics only. No ROS packages, ever.
+dependencies = [
+    "rosbags>=0.11.11,<0.12",   # primary reader + type system (SQLite3 + MCAP, no ROS)
+    "mcap>=1.7,<2",             # low-level MCAP inspection / diagnostics only
+    "ruamel.yaml>=0.19,<0.20",  # metadata.yaml parsing (already a rosbags dependency)
+    "typer>=0.29,<0.30",        # CLI
+    "rich>=15,<16",             # terminal tables / progress
+    "numpy>=2.5,<3",            # numerical summaries
+]
+
+[project.urls]
+Homepage = "https://github.com/mak0907/bagintel"
+Documentation = "https://github.com/mak0907/bagintel/tree/main/docs"
+Issues = "https://github.com/mak0907/bagintel/issues"
+Changelog = "https://github.com/mak0907/bagintel/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+export = ["pyarrow>=26,<27"]                  # Parquet export
+report = ["matplotlib>=3.11,<4", "jinja2>=3.1,<4"]  # plots, HTML report
+all = ["bagintel[export,report]"]
+gui = ["PySide6-Essentials>=6.12,<7", "bagintel[all]"]  # desktop GUI
+dev = ["pytest>=9.2,<10", "ruff>=0.17,<0.18"]
+release = ["build>=1.6,<2", "twine>=7,<8"]  # build and check the PyPI files
+
+[project.scripts]
+bagintel = "bagintel.cli.app:main"
+bagintel-gui = "bagintel.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bagintel = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
